@@ -1,12 +1,13 @@
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
+import { withToolsMenu } from '@/lib/littlefish'
 import CONFIG from '../config'
 import { MenuItemCollapse } from './MenuItemCollapse'
 import { MenuItemDrop } from './MenuItemDrop'
 
 export const MenuList = props => {
   const { postCount, customNav, customMenu } = props
-  const { locale } = useGlobal()
+  const { locale, lang } = useGlobal()
   const archiveSlot = (
     <div className='bg-gray-300 dark:bg-gray-500 rounded-md text-gray-50 px-1 text-xs'>
       {postCount}
@@ -55,9 +56,7 @@ export const MenuList = props => {
     links = customMenu
   }
 
-  if (!links || links.length === 0) {
-    return null
-  }
+  links = withToolsMenu(links, lang || siteConfig('LANG'))
 
   return (
     <>

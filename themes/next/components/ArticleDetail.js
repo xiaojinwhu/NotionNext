@@ -6,6 +6,7 @@ import ShareBar from '@/components/ShareBar'
 import WWAds from '@/components/WWAds'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
+import { relatedTool } from '@/lib/littlefish'
 import { formatDateFmt } from '@/lib/utils/formatDate'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
@@ -24,7 +25,8 @@ import WordCount from '@/components/WordCount'
 export default function ArticleDetail(props) {
   const { post, recommendPosts, prev, next } = props
   const url = siteConfig('LINK') + useRouter().asPath
-  const { locale } = useGlobal()
+  const { locale, lang } = useGlobal()
+  const tool = relatedTool(post, lang || siteConfig('LANG'))
   const showArticleInfo = siteConfig('NEXT_ARTICLE_INFO', null, CONFIG)
   // 动画样式  首屏卡片不用，后面翻出来的加动画
   const aosProps = {
@@ -100,6 +102,17 @@ export default function ArticleDetail(props) {
           {post && <NotionPage post={post} />}
           <WWAds className='w-full' orientation='horizontal' />
         </article>
+
+        {tool && (
+          <aside className='my-6 border-l-4 border-blue-500 px-4 py-2'>
+            <SmartLink
+              href={tool.href}
+              className='text-blue-700 dark:text-blue-300 hover:underline'>
+              <i className='fas fa-tools mr-2' aria-hidden='true' />
+              {tool.title}
+            </SmartLink>
+          </aside>
+        )}
 
         {showArticleInfo && (
           <>

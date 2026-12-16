@@ -1,6 +1,7 @@
 // pages/sitemap.xml.js
 import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
+import { toolSitemapFields } from '@/lib/littlefish'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
 import {
   buildSitemapLoc,
@@ -31,6 +32,10 @@ export const getServerSideProps = async ctx => {
     )
     const localeFields = generateLocalesSitemap(link, siteData.allPages, locale)
     fields = fields.concat(localeFields)
+    // 工具的双语路径固定，不能再叠加博客的 locale 前缀。
+    if (index === 0) {
+      fields = fields.concat(toolSitemapFields(normalizeSitemapBaseUrl(link)))
+    }
   }
 
   fields = getUniqueFields(fields)
