@@ -90,6 +90,18 @@ const SmartLink = ({ href, children, ...rest }) => {
     }
   }
 
+  // 工具是 public 下的独立页面，直接导航，避免 Next 预取或带入文章参数。
+  if (
+    typeof href === 'string' &&
+    /^\/tools\/(?:zh\/)?[a-z0-9-]+\.html(?:[?#]|$)/.test(href)
+  ) {
+    return (
+      <a href={href} {...filterDOMProps(rest)}>
+        {children}
+      </a>
+    )
+  }
+
   if (isExternal) {
     // 对于外部链接，必须是 string 类型
     const externalUrl =
