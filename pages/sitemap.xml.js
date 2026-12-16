@@ -7,7 +7,7 @@ import {
   buildSitemapLoc,
   normalizeSitemapBaseUrl,
   normalizeSitemapLocale,
-  toSitemapDateString
+  sitemapPostDate
 } from '@/lib/sitemap-utils'
 import { extractLangId, extractLangPrefix } from '@/lib/utils/pageId'
 import { getServerSideSitemap } from 'next-sitemap'
@@ -51,12 +51,10 @@ export const getServerSideProps = async ctx => {
 function generateLocalesSitemap(link, allPages, locale) {
   const normalizedLink = normalizeSitemapBaseUrl(link)
   const normalizedLocale = normalizeSitemapLocale(locale)
-  const dateNow = toSitemapDateString(new Date())
 
   const defaultFields = [
     {
       loc: buildSitemapLoc({ baseUrl: normalizedLink, locale: normalizedLocale }),
-      lastmod: dateNow,
       changefreq: 'daily',
       priority: '0.7'
     },
@@ -66,7 +64,6 @@ function generateLocalesSitemap(link, allPages, locale) {
         locale: normalizedLocale,
         slug: 'archive'
       }),
-      lastmod: dateNow,
       changefreq: 'daily',
       priority: '0.7'
     },
@@ -76,17 +73,6 @@ function generateLocalesSitemap(link, allPages, locale) {
         locale: normalizedLocale,
         slug: 'category'
       }),
-      lastmod: dateNow,
-      changefreq: 'daily',
-      priority: '0.7'
-    },
-    {
-      loc: buildSitemapLoc({
-        baseUrl: normalizedLink,
-        locale: normalizedLocale,
-        slug: 'rss/feed.xml'
-      }),
-      lastmod: dateNow,
       changefreq: 'daily',
       priority: '0.7'
     },
@@ -96,7 +82,6 @@ function generateLocalesSitemap(link, allPages, locale) {
         locale: normalizedLocale,
         slug: 'search'
       }),
-      lastmod: dateNow,
       changefreq: 'daily',
       priority: '0.7'
     },
@@ -106,7 +91,6 @@ function generateLocalesSitemap(link, allPages, locale) {
         locale: normalizedLocale,
         slug: 'tag'
       }),
-      lastmod: dateNow,
       changefreq: 'daily',
       priority: '0.7'
     }
@@ -127,7 +111,7 @@ function generateLocalesSitemap(link, allPages, locale) {
 
         return {
           loc,
-          lastmod: toSitemapDateString(post?.publishDay, dateNow),
+          lastmod: sitemapPostDate(post),
           changefreq: 'daily',
           priority: '0.7'
         }
@@ -143,7 +127,7 @@ function getUniqueFields(fields) {
   fields.forEach(field => {
     const existingField = uniqueFieldsMap.get(field.loc)
 
-    if (!existingField || new Date(field.lastmod) > new Date(existingField.lastmod)) {
+    if (!existingField || (field.lastmod || '') > (existingField.lastmod || '')) {
       uniqueFieldsMap.set(field.loc, field)
     }
   })
