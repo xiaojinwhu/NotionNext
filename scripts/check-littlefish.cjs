@@ -87,6 +87,7 @@ assert.equal(redirects.find(r => r.source === '/zh').destination, '/blog')
 assert.equal(legacyBlogRedirects(['en','zh']).length, 1)
 for (const redirect of redirects) {
   assert(redirect.permanent)
+  assert.notEqual(redirect.locale, false)
   assert(!redirect.source.startsWith('/article/'))
   assert(!redirect.source.startsWith('/tools/'))
   assert(!redirect.destination.startsWith('//'))
