@@ -1,3 +1,4 @@
+import { listPagePath } from '@/lib/littlefish'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
 
@@ -12,13 +13,8 @@ const PaginationNumber = ({ page, totalPage }) => {
   const router = useRouter()
   const currentPage = +page
   const showNext = currentPage !== totalPage
-  const pagePrefix = router.asPath
-    .split('?')[0]
-    .replace(/\/page\/[1-9]\d*/, '')
-    .replace(/\/$/, '')
-    .replace('.html', '')
-
-  const pages = generatePages(pagePrefix, page, currentPage, totalPage)
+  const hrefForPage = number => listPagePath(router, number)
+  const pages = generatePages(hrefForPage, page, currentPage, totalPage)
 
   return (
     <div
@@ -30,10 +26,7 @@ const PaginationNumber = ({ page, totalPage }) => {
       {/* 上一页 */}
       <SmartLink
         href={{
-          pathname:
-            currentPage - 1 === 1
-              ? `${pagePrefix}/`
-              : `${pagePrefix}/page/${currentPage - 1}`,
+          pathname: hrefForPage(currentPage - 1),
           query: router.query.s ? { s: router.query.s } : {}
         }}
         passHref
@@ -52,7 +45,7 @@ const PaginationNumber = ({ page, totalPage }) => {
       {/* 下一页 */}
       <SmartLink
         href={{
-          pathname: `${pagePrefix}/page/${currentPage + 1}`,
+          pathname: hrefForPage(Math.min(totalPage, currentPage + 1)),
           query: router.query.s ? { s: router.query.s } : {}
         }}
         passHref
@@ -71,21 +64,21 @@ const PaginationNumber = ({ page, totalPage }) => {
 
 /**
  * 生成分页按钮组
- * @param {*} pagePrefix
+ * @param {*} hrefForPage
  * @param {*} page
  * @param {*} currentPage
  * @param {*} totalPage
  * @returns
  */
-function generatePages(pagePrefix, page, currentPage, totalPage) {
+function generatePages(hrefForPage, page, currentPage, totalPage) {
   const pages = []
   const groupCount = 7 // 最多显示页签数
   if (totalPage <= groupCount) {
     for (let i = 1; i <= totalPage; i++) {
-      pages.push(getPageElement(pagePrefix, i, page))
+      pages.push(getPageElement(hrefForPage, i, page))
     }
   } else {
-    pages.push(getPageElement(pagePrefix, 1, page))
+    pages.push(getPageElement(hrefForPage, 1, page))
     const dynamicGroupCount = groupCount - 2
     let startPage = currentPage - 2
     if (startPage <= 1) {
@@ -104,7 +97,7 @@ function generatePages(pagePrefix, page, currentPage, totalPage) {
 
     for (let i = 0; i < dynamicGroupCount; i++) {
       if (startPage + i < totalPage) {
-        pages.push(getPageElement(pagePrefix, startPage + i, page))
+        pages.push(getPageElement(hrefForPage, startPage + i, page))
       }
     }
 
@@ -116,21 +109,21 @@ function generatePages(pagePrefix, page, currentPage, totalPage) {
       )
     }
 
-    pages.push(getPageElement(pagePrefix, totalPage, page))
+    pages.push(getPageElement(hrefForPage, totalPage, page))
   }
   return pages
 }
 /**
  * 生成分页按钮对象
- * @param {*} pagePrefix
+ * @param {*} hrefForPage
  * @param {*} page
  * @param {*} currentPage
  * @returns
  */
-function getPageElement(pagePrefix, page, currentPage) {
+function getPageElement(hrefForPage, page, currentPage) {
   return (
     <SmartLink
-      href={page === 1 ? `${pagePrefix}/` : `${pagePrefix}/page/${page}`}
+      href={hrefForPage(page)}
       key={page}
       passHref
       className={

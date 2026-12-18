@@ -114,3 +114,13 @@ for (const slug of ['index','chatgpt-to-word','chatgpt-to-image','markdown-to-ex
   }
 }
 console.log('Blog redirects, home links, metadata, structured data and reciprocal language links passed.')
+
+const { listPagePath } = require('../lib/littlefish.js')
+const at = (asPath, locale = 'zh-CN') => ({ asPath, locale, defaultLocale: 'zh-CN' })
+assert.equal(listPagePath(at('/blog'), 2), '/page/2')
+assert.equal(listPagePath(at('/page/2'), 1), '/blog')
+assert.equal(listPagePath(at('/page/2?s=test'), 3), '/page/3')
+assert.equal(listPagePath(at('/tag/LLM/page/2'), 1), '/tag/LLM')
+assert.equal(listPagePath(at('/category/articles'), 3), '/category/articles/page/3')
+assert.equal(listPagePath(at('/page/2', 'en'), 1), '/')
+console.log('Blog pagination, categories, tags and secondary locales passed.')
