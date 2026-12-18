@@ -302,6 +302,8 @@ const nextConfig = {
 
       return [
         ...langsRewrites,
+        { source: '/pianpan', destination: '/pianpan/en.html' },
+        { source: '/pianpan/zh', destination: '/pianpan/zh.html' },
         // RSS fallback: when static file doesn't exist, route to API
         {
           source: '/rss/feed.xml',

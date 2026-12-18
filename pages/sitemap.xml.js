@@ -7,6 +7,7 @@ import {
   buildSitemapLoc,
   normalizeSitemapBaseUrl,
   normalizeSitemapLocale,
+  pianPanSitemapFields,
   sitemapPostDate
 } from '@/lib/sitemap-utils'
 import { extractLangId, extractLangPrefix } from '@/lib/utils/pageId'
@@ -34,7 +35,10 @@ export const getServerSideProps = async ctx => {
     fields = fields.concat(localeFields)
     // 工具的双语路径固定，不能再叠加博客的 locale 前缀。
     if (index === 0) {
-      fields = fields.concat(toolSitemapFields(normalizeSitemapBaseUrl(link)))
+      fields = fields.concat(
+        toolSitemapFields(normalizeSitemapBaseUrl(link)),
+        pianPanSitemapFields(link)
+      )
     }
   }
 

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>片盘 PianPan — Mac、iPhone 和 iPad 上的文字片段板</title>
+  <meta name="description" content="把常用回复、提示词和代码存成彩色卡片，点一下就能复制。支持动态模板、离线使用和可选的 iCloud 同步，Mac、iPhone 和 iPad 一次买断。">
+  <meta name="theme-color" content="#fffcf7">
+  <link rel="canonical" href="https://www.xiaoiluo.com/pianpan/zh">
+  <link rel="alternate" hreflang="en" href="https://www.xiaoiluo.com/pianpan">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.xiaoiluo.com/pianpan/zh">
+  <link rel="alternate" hreflang="x-default" href="https://www.xiaoiluo.com/pianpan">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="片盘 PianPan — Mac、iPhone 和 iPad 上的文字片段板">
+  <meta property="og:description" content="把常用回复、提示词和代码存成彩色卡片，点一下就能复制。支持动态模板、离线使用和可选的 iCloud 同步，Mac、iPhone 和 iPad 一次买断。">
+  <meta property="og:url" content="https://www.xiaoiluo.com/pianpan/zh">
+  <meta property="og:image" content="https://www.xiaoiluo.com/pianpan/zh-social.png">
+  <meta property="og:image:alt" content="Mac 上的片盘，按颜色和分组排列的文字卡片">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/pianpan/icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/pianpan/manrope.woff2" crossorigin>
+  <link rel="stylesheet" href="/pianpan/site.css">
+  <script defer src="/pianpan/site.js"></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"片盘","alternateName":"PianPan","applicationCategory":"ProductivityApplication","operatingSystem":["macOS 14+","iOS 17+","iPadOS 17+"],"inLanguage":["en","zh-Hans"],"description":"把常用回复、提示词和代码存成彩色卡片，点一下就能复制。支持动态模板、离线使用和可选的 iCloud 同步，Mac、iPhone 和 iPad 一次买断。","url":"https://www.xiaoiluo.com/pianpan/zh","image":"https://www.xiaoiluo.com/pianpan/icon.png","screenshot":"https://www.xiaoiluo.com/pianpan/zh-social.png"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap top">
+    <a class="brand" href="/pianpan/zh"><img src="/pianpan/icon.png" width="48" height="48" alt="">片盘</a>
+    <nav aria-label="主导航"><a href="#tour">应用预览</a><a href="#templates">动态模板</a><a href="#faq">常见问题</a></nav>
+    <a class="lang" href="/pianpan" hreflang="en" lang="en"><svg class="icon globe" aria-hidden="true"><use href="/pianpan/icons.svg#globe"></use></svg>English</a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="intro">
+        <div class="status" id="status">即将登陆 App Store</div>
+        <h1 id="headline">常用文字，<br><span>一点就复制<svg aria-hidden="true" viewBox="0 0 290 21" preserveAspectRatio="none"><path d="M3 17Q120 -8 285 10Q167 5 52 18" /></svg></span>。</h1>
+        <p class="lead">把常用回复、提示词和代码放在同一块拼盘上。点一下卡片就能复制全文，换行和缩进都还在。</p>
+        <div class="actions">
+          <a class="cta" id="primary" href="#tour">看看实际界面<svg class="icon down" aria-hidden="true"><use href="/pianpan/icons.svg#down"></use></svg></a>
+          <div class="price"><strong>US$4.99</strong> 美区一次买断</div>
+        </div>
+        <div class="platforms"><svg class="icon mac" aria-hidden="true"><use href="/pianpan/icons.svg#mac"></use></svg>Mac <b></b><svg class="icon iphone" aria-hidden="true"><use href="/pianpan/icons.svg#iphone"></use></svg>iPhone <b></b><svg class="icon ipad" aria-hidden="true"><use href="/pianpan/icons.svg#ipad"></use></svg>iPad</div>
+      </div>
+      <div class="demo" aria-label="可交互的片盘示例" role="group">
+        <div class="window">
+          <div class="toolbar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>片盘</strong>
+            <div class="modes segments" role="group" aria-label="示例布局">
+              <button data-layout="grid" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg class="icon grid" aria-hidden="true"><use href="/pianpan/icons.svg#grid"></use></svg></button>
+              <button data-layout="list" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg class="icon list" aria-hidden="true"><use href="/pianpan/icons.svg#list"></use></svg></button>
+            </div>
+          </div>
+          <div class="cards">
+            <button class="card amber" aria-label="复制 收到，稍后回复" aria-describedby="body-0">
+              <strong>收到，稍后回复</strong>
+              <span class="body" id="body-0">收到，我先核对一下，稍后回复。</span>
+              <span class="meta"><svg class="icon chat" aria-hidden="true"><use href="/pianpan/icons.svg#chat"></use></svg>常用语<svg class="icon copy" aria-hidden="true"><use href="/pianpan/icons.svg#copy"></use></svg></span>
+            </button>
+            <button class="card lilac" aria-label="复制 润色文字" aria-describedby="body-1">
+              <strong>润色文字</strong>
+              <span class="body" id="body-1">请保留原意，让下面这段话更自然、简洁。</span>
+              <span class="meta"><svg class="icon spark" aria-hidden="true"><use href="/pianpan/icons.svg#spark"></use></svg>AI 提示词<svg class="icon copy" aria-hidden="true"><use href="/pianpan/icons.svg#copy"></use></svg></span>
+            </button>
+            <button class="card mint" aria-label="复制 Git 提交记录" aria-describedby="body-2">
+              <strong>Git 提交记录</strong>
+              <span class="body" id="body-2">git log --oneline -n 5</span>
+              <span class="meta"><svg class="icon code" aria-hidden="true"><use href="/pianpan/icons.svg#code"></use></svg>代码<svg class="icon copy" aria-hidden="true"><use href="/pianpan/icons.svg#copy"></use></svg></span>
+            </button>
+            <button class="card blue" aria-label="复制 会议纪要" aria-describedby="body-3">
+              <strong>会议纪要</strong>
+              <span class="body" id="body-3">会议主题
+关键结论
+待办事项</span>
+              <span class="meta"><svg class="icon note" aria-hidden="true"><use href="/pianpan/icons.svg#note"></use></svg>模板<svg class="icon copy" aria-hidden="true"><use href="/pianpan/icons.svg#copy"></use></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="hint" aria-hidden="true">点张卡片，试试复制
+          <svg viewBox="0 0 102 64" fill="none"><path d="M3 48C46 62 85 50 89 8M74 20Q85 12 89 5Q93 16 99 23" /></svg>
+        </div>
+      </div>
+    </section>
+    <section class="tour" id="tour" aria-labelledby="tour-heading">
+      <div class="wrap">
+        <h2 id="tour-heading">一块拼盘，三种屏幕。</h2>
+        <p class="sub">可以只存在本机，也可以开启 iCloud 同步，在不同设备上接着用。</p>
+        <div class="controls">
+          <div class="devices segments" role="group" aria-label="设备">
+            <button aria-pressed="true" data-device="mac"><svg class="icon mac" aria-hidden="true"><use href="/pianpan/icons.svg#mac"></use></svg>Mac</button>
+            <button aria-pressed="false" data-device="iphone"><svg class="icon iphone" aria-hidden="true"><use href="/pianpan/icons.svg#iphone"></use></svg>iPhone</button>
+            <button aria-pressed="false" data-device="ipad"><svg class="icon ipad" aria-hidden="true"><use href="/pianpan/icons.svg#ipad"></use></svg>iPad</button>
+          </div>
+          <div class="styles segments" role="group" aria-label="截图样式">
+            <button aria-pressed="true" data-view="board"><svg class="icon sun" aria-hidden="true"><use href="/pianpan/icons.svg#sun"></use></svg>浅色网格</button>
+            <button aria-pressed="false" data-view="list"><svg class="icon moon" aria-hidden="true"><use href="/pianpan/icons.svg#moon"></use></svg>深色列表</button>
+          </div>
+        </div>
+        <figure>
+          <a class="screen" data-frame="mac" href="/pianpan/zh-mac-board.webp" aria-label="放大截图">
+            <img id="screenshot" src="/pianpan/zh-mac-board.webp" width="2560" height="1600" alt="Mac 上的片盘，按颜色和分组排列的文字卡片" loading="lazy">
+            <span><svg class="icon expand" aria-hidden="true"><use href="/pianpan/icons.svg#expand"></use></svg></span>
+          </a>
+          <figcaption aria-live="polite">在 Mac 上按 Control + Option + 空格，无需切换应用，就能搜索并复制片段。</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="templates" class="wrap template" aria-labelledby="template-heading">
+      <div>
+        <h2 id="template-heading">同一条回复，换个称呼。</h2>
+        <p class="sub">把 {{姓名}} 写进回复模板。试着改一下名字，再复制预览中的消息。原来的模板会一直保留。</p>
+        <label for="person">姓名</label>
+        <input id="person" maxlength="45" value="小夏" autocomplete="off" spellcheck="false" dir="auto">
+      </div>
+      <div class="example">
+        <div class="eyebrow"><svg class="icon note" aria-hidden="true"><use href="/pianpan/icons.svg#note"></use></svg>消息预览</div>
+        <p id="message" aria-live="polite">你好，<mark id="recipient">小夏</mark>！
+
+谢谢你的反馈。我会逐条核对，明天把修改稿发给你。</p>
+        <button class="copy-reply"><svg class="icon copy" aria-hidden="true"><use href="/pianpan/icons.svg#copy"></use></svg>复制回复</button>
+      </div>
+    </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">常见问题</h2>
+      <div>
+        <details>
+          <summary>买一次，可以在几台设备上用？</summary>
+          <p>美区定价为 4.99 美元。使用同一个 Apple 账户，一次购买即可在 Mac、iPhone 和 iPad 上使用。没有订阅或应用内购买。实际价格和可用性以当地 App Store 为准。</p>
+        </details>
+        <details>
+          <summary>片盘会记录我的剪贴板历史吗？</summary>
+          <p>片盘只保存你主动添加的片段，不会监听剪贴板。点击卡片时才会复制正文，包括原来的缩进和换行。</p>
+        </details>
+        <details>
+          <summary>不开 iCloud 可以用吗？</summary>
+          <p>可以，片盘默认离线使用，内容保存在本机。开启同步后，片段会存入你的 iCloud 私有数据库。你也可以随时导出 JSON 备份。</p>
+        </details>
+        <details>
+          <summary>在手机上可以直接插入常用语吗？</summary>
+          <p>可以。将选中的收藏共享给片盘键盘，就能在输入时直接插入。键盘可离线使用，无需开启「完全访问」。开启应用锁后，键盘共享会关闭。</p>
+        </details>
+        <details>
+          <summary>支持哪些系统和语言？</summary>
+          <p>需要 macOS 14、iOS 17、iPadOS 17 或更高版本，界面支持简体中文和英语。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#main"><img src="/pianpan/icon.png" width="36" height="36" alt="">片盘</a>
+    <a href="https://xiaojinwhu.github.io/pianpan-support/#zh">使用支持</a>
+    <a href="https://xiaojinwhu.github.io/pianpan-support/privacy.html#zh">隐私政策</a>
+    <a href="/">博客<svg class="icon out" aria-hidden="true"><use href="/pianpan/icons.svg#out"></use></svg></a>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="zoom" aria-label="截图预览"><button aria-label="关闭" autofocus><svg class="icon close" aria-hidden="true"><use href="/pianpan/icons.svg#close"></use></svg></button><img alt=""></dialog>
+  <dialog id="manual" aria-labelledby="copy-help">
+    <button aria-label="关闭"><svg class="icon close" aria-hidden="true"><use href="/pianpan/icons.svg#close"></use></svg></button>
+    <p id="copy-help">请选中下方文字，手动复制。</p>
+    <textarea readonly rows="5" aria-labelledby="copy-help"></textarea>
+  </dialog>
+</body>
+</html>
