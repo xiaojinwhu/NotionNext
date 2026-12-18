@@ -80,7 +80,7 @@ for (const { loc } of fields) {
 }
 console.log('Theme menu, article links and sitemap entries passed.')
 
-const { legacyBlogRedirects } = require('../lib/blog-redirects.cjs')
+const { legacyBlogRedirects } = require('../lib/blog-redirects.js')
 const redirects = legacyBlogRedirects(['zh-CN'])
 assert.equal(redirects.filter(r => r.source.startsWith('/en/')).length, 9)
 assert.equal(redirects.find(r => r.source === '/zh').destination, '/blog')
@@ -91,7 +91,7 @@ for (const redirect of redirects) {
   assert(!redirect.source.startsWith('/tools/'))
   assert(!redirect.destination.startsWith('//'))
 }
-const catalog = require('../lib/fish-catalog.cjs')
+const catalog = require('../lib/fish-catalog.js')
 const home = catalog.renderDirectory(true)
 assert.equal(catalog.tools.length, 12)
 assert.equal(catalog.guides.length, 3)

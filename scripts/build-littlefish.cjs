@@ -5,7 +5,7 @@ const path = require('node:path')
 const {
   icons, tools, guides, assets, directory, renderDirectory, header, footer, bookmark,
   homeTitle, homeDescription
-} = require('../lib/fish-catalog.cjs')
+} = require('../lib/fish-catalog.js')
 const copy = require('./littlefish-copy.cjs')
 const articles = require('./littlefish-guides.cjs')
 const host = 'https://www.xiaoiluo.com'

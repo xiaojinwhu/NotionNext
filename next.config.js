@@ -1,5 +1,5 @@
 const fs = require('node:fs')
-const { legacyBlogRedirects } = require('./lib/blog-redirects.cjs')
+const { legacyBlogRedirects } = require('./lib/blog-redirects.js')
 const path = require('node:path')
 const BLOG = require('./blog.config')
 const { extractLangPrefix } = require('./lib/utils/pageId')

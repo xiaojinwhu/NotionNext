@@ -31,7 +31,7 @@
 .lf-utility #mode{width:32px;min-height:38px;justify-content:center}
 .lf-utility #mode svg{width:21px;height:21px}
 .lf-utility :is(a,button),.lf-foot button{gap:7px}
-.lf-utility #mode svg+svg,.lf-dark #mode svg:first-child,.dark body:not(.lf-site) #mode svg:first-child{display:none}
+.lf-utility #mode svg+svg,.lf-dark #mode svg:first-child,.dark body:not(.lf-site) .lf-utility #mode svg:first-child{display:none}
 .lf-dark #mode svg+svg,.dark body:not(.lf-site) .lf-utility #mode svg+svg{display:block}
 .lf-site:not(.lf-dark) .lf-utility #mode svg:first-child{display:block}
 .lf-site:not(.lf-dark) .lf-utility #mode svg+svg{display:none}

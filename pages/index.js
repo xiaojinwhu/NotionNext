@@ -2,7 +2,7 @@ import BLOG from '@/blog.config'
 import { getBlogIndexProps } from '@/lib/blog-index'
 import { siteConfig } from '@/lib/config'
 import { DynamicLayout } from '@/themes/theme'
-import catalog from '@/lib/fish-catalog.cjs'
+import catalog from '@/lib/fish-catalog.js'
 import { mountDirectory } from '@/public/tools/assets/directory'
 import Head from 'next/head'
 import { useEffect, useRef } from 'react'
@@ -25,7 +25,6 @@ function ToolsHome() {
   return (
     <>
       <Head>
-        <link rel='stylesheet' href='/tools/assets/directory.css' />
         <link rel='preload' as='image' href='/tools/assets/fish.webp' />
       </Head>
       <div ref={root} className='lf-site' lang='en' dangerouslySetInnerHTML={directory} />
