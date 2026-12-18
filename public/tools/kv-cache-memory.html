@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to calculate KV cache memory for LLM inference | LittleFish</title>
+<meta name="description" content="Work out the memory per token, compare 8K and 32K contexts and see why four concurrent requests can exceed a 12 GiB GPU budget.">
+<link rel="canonical" href="https://www.xiaoiluo.com/tools/kv-cache-memory.html">
+
+<meta property="og:title" content="How to calculate KV cache memory for LLM inference | LittleFish">
+<meta property="og:description" content="Work out the memory per token, compare 8K and 32K contexts and see why four concurrent requests can exceed a 12 GiB GPU budget.">
+<meta property="og:url" content="https://www.xiaoiluo.com/tools/kv-cache-memory.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
+<link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
+<link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"How to calculate KV cache memory for LLM inference","url":"https://www.xiaoiluo.com/tools/kv-cache-memory.html","description":"Work out the memory per token, compare 8K and 32K contexts and see why four concurrent requests can exceed a 12 GiB GPU budget.","inLanguage":"en","@type":"TechArticle","headline":"How to calculate KV cache memory for LLM inference","image":"https://www.xiaoiluo.com/tools/assets/fish.webp"}</script>
+<script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
+<script defer src="/tools/assets/common.js"></script>
+</head><body data-tool="guide">
+<header class="lf-header"><div class="lf-width lf-bar">
+    <a class="lf-logo" href="/" aria-label="LittleFish home"><img src="/tools/assets/fish.svg" alt="" width="42" height="36">LittleFish</a>
+    <nav aria-label="Main"><a id="allnav" class="" href="/tools/index.html">Tools</a>
+    <a class="current" href="/tools/index.html#guides">Guides</a>
+    <a href="/blog">Blog</a></nav>
+    <div class="lf-utility">
+      <a id="savednav" href="/tools/index.html#saved" aria-label="Saved tools"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span>Saved</span></a>
+      <a href="/tools/zh/index.html" id="lang" lang="zh-CN" aria-label="中文工具箱"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>中文</span></a>
+      <button id="mode" type="button" aria-label="Toggle color theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div></div></header><main class="wrap"><article class="reading">
+      <div class="crumb"><a href="/tools/index.html#guides">Guides</a> / LLM VRAM Calculator</div>
+      <h1>How to calculate KV cache memory for LLM inference</h1><p>Suppose an 8B model runs comfortably with one long conversation, then runs out of GPU memory when several people use it at once. Start by calculating the extra memory each conversation needs for its keys and values.</p>
+<h2>Find the cost of one token</h2>
+<p>For a decoder with full attention and identical layer sizes, each layer saves one key and one value vector for every KV head at each cached position. The <a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers cache implementation</a> shows the two tensors and how they grow during generation.</p>
+<pre><code>Bytes per token =
+  2 × layers × KV heads × head dimension
+    × bytes per value
+
+2 × 32 × 8 × 128 × 2
+  = 131,072 bytes
+  = 128 KiB per token</code></pre>
+<p>Here the cache uses two bytes per value, as in FP16. Check <code>num_key_value_heads</code> in the model configuration. With <a href="https://huggingface.co/docs/transformers/en/model_doc/llama">grouped-query attention</a>, several query heads can share one KV head. Substituting 32 query heads for eight KV heads would quadruple this estimate.</p>
+<h2>Compare two context lengths</h2>
+<p>Open the <a href="/tools/llm-vram-calculator.html">LLM VRAM Calculator</a> and select <strong>Reset</strong>. Keep the example’s 8 billion parameters, 4-bit weights and 2 GiB of overhead. Change only the tokens per sequence and concurrent sequences, assuming each sequence reaches the listed length.</p>
+<table>
+<thead><tr><th scope="col">Tokens each</th><th scope="col">Sequences</th><th scope="col">KV cache</th><th scope="col">Total estimate</th></tr></thead>
+<tbody>
+<tr><td>8,192</td><td>1</td><td>1 GiB</td><td>6.73 GiB</td></tr>
+<tr><td>8,192</td><td>4</td><td>4 GiB</td><td>9.73 GiB</td></tr>
+<tr><td>32,768</td><td>1</td><td>4 GiB</td><td>9.73 GiB</td></tr>
+<tr><td>32,768</td><td>4</td><td>16 GiB</td><td>21.73 GiB</td></tr>
+</tbody></table>
+<p>Four 8K requests and one 32K request hold the same number of cached tokens. Four 32K requests exceed a 12 GiB budget even before you count the weights. Reducing weight precision alone cannot solve that case.</p>
+<h2>Adjust for your workload</h2>
+<p>Count the prompt and generated tokens together. For example, a 6,144-token prompt with room for 2,048 new tokens needs an 8,192-token budget. If requests have different lengths, add their cached token counts and multiply by 128 KiB for this example.</p>
+<p>These estimates assume independent sequences with a full cache on one GPU. A static cache can reserve space in advance, while sliding-window layers may stop growing. Check the <a href="https://huggingface.co/docs/transformers/en/kv_cache">cache strategy</a> your runtime uses, then measure peak memory under realistic concurrency before setting a request limit.</p><aside class="suggest"><h2>Related tools</h2>
+    <a href="/tools/llm-vram-calculator.html"><img src="/tools/assets/vram.svg" width="32" height="32" alt="">LLM VRAM Calculator</a><a href="/tools/llm-api-cost-calculator.html"><img src="/tools/assets/cost.svg" width="32" height="32" alt="">LLM API Cost Calculator</a><a href="/tools/jsonl-viewer.html"><img src="/tools/assets/json.svg" width="32" height="32" alt="">JSONL Viewer</a>
+    </aside></article></main><footer class="lf-foot"><div class="lf-width">
+  <a href="/" class="lf-logo"><img src="/tools/assets/fish.svg" width="32" height="28" alt="">LittleFish</a>
+  <a href="/archive">Blog archive</a><a href="/pianpan">PianPan</a><a href="/about">About</a>
+  <button type="button" id="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</button></div></footer>
+  <dialog aria-labelledby="lf-privacy"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
+  <h2 id="lf-privacy">Your files stay on your device</h2>
+  <p>The tools process text and files in your browser. They do not send your inputs to a conversion service. Saved tools and your theme preference use local storage. Clear site data to remove them.</p>
+  <p>The site receives ordinary page requests. The home page and blog may use advertising and analytics cookies. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a> or manage <a href="https://myadcenter.google.com/">your ad preferences</a>.</p></dialog>
+  <div role="status" id="toast" hidden></div>
+</body></html>

@@ -18,9 +18,11 @@ function download(blob,filename){
 function put(k,v){try{localStorage.setItem(k,v)}catch{toast(t('Changes will only last in this tab.','设置仅在此标签页有效。'))}}
 $('#mode').onclick=()=>put('lf-dark',document.documentElement.classList.toggle('dark')?'1':'0')
 function language(on){$('#langs').hidden=!on;$('#lang').setAttribute('aria-expanded',on)}
-$('#lang').onclick=()=>language($('#langs').hidden);
-document.addEventListener('click',e=>{if(!e.target.closest('#lang'))language(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')language(false)})
+if ($('#langs')) {
+  $('#lang').onclick=()=>language($('#langs').hidden);
+  document.addEventListener('click',e=>{if(!e.target.closest('#lang'))language(false)})
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')language(false)})
+}
 $('#privacy').onclick=()=>$('dialog').showModal()
 let saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.getItem('lf-saved')||'[]'))}catch{}
@@ -43,10 +45,10 @@ function filter(){
  $('#allnav').classList.toggle('current',!only);$('#savednav').classList.toggle('current',only)
  const choices=all('.tool')
  for(const c of choices)c.hidden=(only&&!saved.has(c.querySelector('button').dataset.save))||(group!=='0'&&c.dataset.group!==group)||!(c.dataset.keys+' '+c.textContent).toLowerCase().includes(q)
- const empty=only&&!saved.size
+ const empty=only&&!choices.some(c=>saved.has(c.querySelector('button').dataset.save))
  $('.empty').hidden=choices.some(c=>!c.hidden)
  $('.empty h2').textContent=empty?t('No saved tools yet','还没有收藏工具'):t('No matching tools','没有匹配的工具')
- $('.empty p').textContent=empty?t('Select the bookmark on a tool to keep it here.','点击工具右上角的书签来收藏。'):t('Try another search or clear your filters.','试试其他关键词，或清除筛选。')
+ $('.empty p').textContent=empty?t('Select the bookmark on a tool to keep it here.','可点击工具右上角的书签收藏。仅提供英文版的工具可在英文目录查看。'):t('Try another search or clear your filters.','试试其他关键词，或清除筛选。')
  $('.posts').hidden=only
  if($('#lf-ad')?.children.length)$('#lf-ad').hidden=only||!!q||group!=='0'
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===group))

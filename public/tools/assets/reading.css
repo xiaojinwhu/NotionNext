@@ -1,0 +1,41 @@
+/* Reading and workspace styles for the English pages. */
+body{font-family:LFDM,Arial,sans-serif}
+.lf-header .lf-utility #lang{gap:6px}
+.lf-header .lf-utility #lang svg{width:18px}
+.lf-header .lf-utility #mode{background:transparent}
+.lf-header .lf-utility #savednav svg{width:17px}
+.lf-foot .lf-width{display:flex}
+.lf-foot .lf-width svg{display:block}
+.lf-header nav a:last-child{gap:0}
+.lf-foot+dialog a,.explain a,.reading a,.suggest a,.crumb a{color:var(--blue)}
+.lf-foot+dialog a,.explain a,.reading a{text-decoration:underline;text-underline-offset:3px}
+.explain{display:grid;grid-template-columns:2fr 1fr;gap:7%;margin:44px 0 62px;padding-top:36px;border-top:1px solid var(--edge)}
+.explain h2,.suggest h2,.reading h2{font-size:1.34rem;margin-bottom:10px}
+.explain p,.reading :is(p,li){line-height:1.75;margin-bottom:18px}
+.explain p+h2,.reading h2{margin-top:28px}
+.suggest a{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:14px 0;color:var(--ink);font-weight:700;line-height:1.4;text-decoration:none}
+.suggest a:hover{color:var(--blue)}
+.suggest svg{color:var(--blue);margin:0 5px;flex:none}
+.reading{max-width:760px;margin:0 auto 50px}
+.reading h1{font-size:clamp(2rem,4.1vw,3rem);line-height:1.1;margin-bottom:22px}
+.reading p,.reading li{font-size:1.085rem;color:var(--ink)}
+.reading li{margin-bottom:8px}
+.reading ol,.reading ul{padding-left:1.5em}
+.reading pre{background:var(--soft);border:1px solid var(--edge);border-radius:14px;max-width:100%;overflow-x:auto;padding:20px;line-height:1.65}
+.reading code{font-size:.95rem}
+.reading table{display:block;max-width:100%;overflow:auto;border-spacing:0;text-align:right;margin:25px 0}
+.reading th,.reading td{min-width:105px;width:25%;padding:12px 10px;border-bottom:1px solid var(--edge)}
+.reading th{background:var(--soft)}
+.reading .suggest{margin-top:40px}
+.reading .suggest a{color:var(--blue)}
+.crumb{line-height:1.7}
+#work #fields label{min-width:0}
+#work #fields input,#work #fields select{width:100%}
+#work #result .paper{color:#192944}
+@media(max-width:760px){
+.explain{grid-template-columns:100%;gap:14px;margin:30px 0 42px;padding-top:26px}
+.explain h2,.suggest h2{font-size:1.23rem}
+.lf-header .lf-bar nav{margin:0}.lf-header .lf-bar .lf-utility #mode{width:25px}
+.reading pre{padding:14px}.reading code{font-size:.87rem}
+.reading :is(p,li){font-size:1rem}
+}

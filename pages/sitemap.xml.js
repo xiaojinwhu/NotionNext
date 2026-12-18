@@ -36,6 +36,7 @@ export const getServerSideProps = async ctx => {
     // 工具的双语路径固定，不能再叠加博客的 locale 前缀。
     if (index === 0) {
       fields = fields.concat(
+        [{ loc: buildSitemapLoc({ baseUrl: link, slug: 'blog' }), changefreq: 'daily' }].filter(row => row.loc),
         toolSitemapFields(normalizeSitemapBaseUrl(link)),
         pianPanSitemapFields(link)
       )

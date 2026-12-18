@@ -1,0 +1,50 @@
+#work #src, #work textarea#result, #work #report {
+  display: block;
+  font: 1rem/1.65 DM, sans-serif;
+  padding: 20px;
+  width: 100%;
+  border: 0;
+  resize: vertical;
+  min-height: 210px;
+  outline-offset: -3px;
+}
+#work textarea#result, #work #report { background: var(--soft); tab-size: 4 }
+#work #report { margin-top: 16px; border-radius: 16px }
+#work #stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0;
+  padding: 0 20px;
+  align-items: stretch;
+  min-height: 370px;
+  font-variant-numeric: tabular-nums;
+}
+#work #stats > * {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+}
+#work #stats > :nth-last-child(-n + 2) { border-bottom: 0 }
+#work #stats dt { color: var(--muted) }
+#work #stats dd { justify-content: end; font-weight: bold; margin: 0; padding-left: 8px; font-size: 1.2rem }
+#work #stats dt:first-child, #work #stats dd:first-of-type { color: var(--blue); font-weight: bold }
+#work #stats dd:first-of-type { font-size: 2rem; letter-spacing: -.04em }
+#work #stats dd:last-child { white-space: nowrap; font-size: 1rem }
+#work #copy { color: var(--blue); border: 1px solid var(--edge); padding: 11px 24px; border-radius: 12px; font-weight: bold }
+#work #copy:enabled:hover { background: var(--active) }
+#work .action { justify-content: flex-end }
+#work .strip { height: auto; min-height: 62px; flex-wrap: wrap; padding-block: 9px }
+#work #info { min-height: 43px; height: auto; padding-block: 8px }
+#work #info.bad { color: var(--danger) }
+@media (max-width: 940px) {
+  #work #stats { min-height: 0 }
+  #work #stats dd:first-of-type { font-size: 1.55rem }
+  #work .strip { min-height: 54px; gap: 8px }
+}
+@media (max-width: 480px) {
+  #work #stats, #work #src, #work textarea#result { padding-inline: 12px }
+  #work #stats dt { font-size: .91rem }
+  #work .strip .check { font-size: .85rem }
+  #work #speed { padding-inline: 8px 25px; background-position: right 5px center }
+}

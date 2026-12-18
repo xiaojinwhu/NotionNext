@@ -1,3 +1,4 @@
+import { listPagePath } from '@/lib/littlefish'
 import { AdSlot } from '@/components/GoogleAdsense'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
@@ -28,12 +29,7 @@ export default function BlogListPage(props) {
 
   const showPrev = currentPage > 1
   const showNext = page < totalPage
-  const pagePrefix = router.asPath
-    .split('?')[0]
-    .replace(/\/page\/[1-9]\d*/, '')
-    .replace(/\/$/, '')
-    .replace('.html', '')
-
+  const hrefForPage = number => listPagePath(router, number)
   return (
     <div className='w-full md:pr-8 mb-12 px-5'>
       <div id='posts-wrapper'>
@@ -51,10 +47,7 @@ export default function BlogListPage(props) {
       <div className='flex justify-between text-xs mt-1'>
         <SmartLink
           href={{
-            pathname:
-              currentPage - 1 === 1
-                ? `${pagePrefix}/`
-                : `${pagePrefix}/page/${currentPage - 1}`,
+            pathname: hrefForPage(currentPage - 1),
             query: router.query.s ? { s: router.query.s } : {}
           }}
           className={`${showPrev ? 'text-blue-600 border-b border-blue-400 dark:text-white dark:border-white visible ' : ' invisible bg-gray pointer-events-none '} no-underline pb-1 px-3`}>
@@ -62,7 +55,7 @@ export default function BlogListPage(props) {
         </SmartLink>
         <SmartLink
           href={{
-            pathname: `${pagePrefix}/page/${currentPage + 1}`,
+            pathname: hrefForPage(Math.min(totalPage, currentPage + 1)),
             query: router.query.s ? { s: router.query.s } : {}
           }}
           className={`${showNext ? 'text-blue-600 border-b border-blue-400 dark:text-white dark:border-white visible' : ' invisible bg-gray pointer-events-none '} no-underline pb-1 px-3`}>

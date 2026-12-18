@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to convert a Markdown table to Excel and keep leading zeros | LittleFish</title>
+<meta name="description" content="Keep product codes intact while turning counts and percentages into Excel numbers. Verify the result with two quick formulas.">
+<link rel="canonical" href="https://www.xiaoiluo.com/tools/markdown-table-to-excel.html">
+
+<meta property="og:title" content="How to convert a Markdown table to Excel and keep leading zeros | LittleFish">
+<meta property="og:description" content="Keep product codes intact while turning counts and percentages into Excel numbers. Verify the result with two quick formulas.">
+<meta property="og:url" content="https://www.xiaoiluo.com/tools/markdown-table-to-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
+<link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
+<link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"How to convert a Markdown table to Excel and keep leading zeros","url":"https://www.xiaoiluo.com/tools/markdown-table-to-excel.html","description":"Keep product codes intact while turning counts and percentages into Excel numbers. Verify the result with two quick formulas.","inLanguage":"en","@type":"TechArticle","headline":"How to convert a Markdown table to Excel and keep leading zeros","image":"https://www.xiaoiluo.com/tools/assets/fish.webp"}</script>
+<script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
+<script defer src="/tools/assets/common.js"></script>
+</head><body data-tool="guide">
+<header class="lf-header"><div class="lf-width lf-bar">
+    <a class="lf-logo" href="/" aria-label="LittleFish home"><img src="/tools/assets/fish.svg" alt="" width="42" height="36">LittleFish</a>
+    <nav aria-label="Main"><a id="allnav" class="" href="/tools/index.html">Tools</a>
+    <a class="current" href="/tools/index.html#guides">Guides</a>
+    <a href="/blog">Blog</a></nav>
+    <div class="lf-utility">
+      <a id="savednav" href="/tools/index.html#saved" aria-label="Saved tools"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg><span>Saved</span></a>
+      <a href="/tools/zh/index.html" id="lang" lang="zh-CN" aria-label="中文工具箱"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>中文</span></a>
+      <button id="mode" type="button" aria-label="Toggle color theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </div></div></header><main class="wrap"><article class="reading">
+      <div class="crumb"><a href="/tools/index.html#guides">Guides</a> / Markdown to Excel</div>
+      <h1>How to convert a Markdown table to Excel and keep leading zeros</h1><p>In a warehouse report, <code>00123</code> identifies a product and <code>12</code> tells you how many units shipped. A useful spreadsheet preserves every digit in the first column and lets you add up the second. You can do both in one export.</p>
+<h2>Try a report with two tables</h2>
+<p>Copy the full sample into <a href="/tools/markdown-to-excel.html">Markdown to Excel</a>. Keep the line of dashes below each header and the blank line between the tables.</p>
+<pre><code>| SKU | Units | Return rate |
+| --- | ---: | ---: |
+| 00123 | 12 | 25% |
+| 00456 | 20 | 10% |
+
+| SKU | Warehouse |
+| --- | --- |
+| 00123 | East |
+| 00456 | West |</code></pre>
+<p>The preview should show two sheets with two data rows each. Select <strong>Auto format</strong> and then <strong>Download XLSX</strong>. Open the workbook and switch between <strong>Table 1</strong> and <strong>Table 2</strong>. Both sheets should show the same five-character product codes.</p>
+<h2>Check the cell types in Excel</h2>
+<p>On Table 1, type these formulas into two empty cells after opening the file.</p>
+<ul>
+<li><code>=LEN(A2)</code> should return <strong>5</strong>. If it returns 3, the two leading zeros have disappeared.</li>
+<li><code>=B2*C2+B3*C3</code> should return <strong>5</strong> units returned. The first row contributes three returns and the second contributes two.</li>
+</ul>
+<p>The converter treats headers such as <code>SKU</code>, <code>ID</code> and <code>ZIP</code> as clues that the column contains identifiers. Outside those columns, it recognizes ordinary numbers and percentages. A formula pasted into the Markdown source stays literal text, so add calculations inside Excel.</p>
+<h2>When to choose Text only</h2>
+<p>If you’re preparing a lookup file where every field must remain a string, choose <strong>Text only</strong>. This is especially useful for long account numbers. Excel stores numeric values with up to 15 significant digits. Microsoft’s <a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">guide to leading zeros and long numbers</a> covers the conversion settings. If digits have already disappeared from the source, export again from the original data.</p>
+<p>If a row shifts sideways, look for a vertical bar inside a cell. Escape it as <code>East \| West</code> so the two names stay together. For a table copied directly from a spreadsheet, paste its tab-separated rows, including the header, on their own.</p><aside class="suggest"><h2>Related tools</h2>
+    <a href="/tools/markdown-to-excel.html"><img src="/tools/assets/excel.svg" width="32" height="32" alt="">Markdown to Excel</a><a href="/tools/json-to-csv.html"><img src="/tools/assets/csv.svg" width="32" height="32" alt="">JSON to CSV</a><a href="/tools/csv-to-json.html"><img src="/tools/assets/records.svg" width="32" height="32" alt="">CSV to JSON</a>
+    </aside></article></main><footer class="lf-foot"><div class="lf-width">
+  <a href="/" class="lf-logo"><img src="/tools/assets/fish.svg" width="32" height="28" alt="">LittleFish</a>
+  <a href="/archive">Blog archive</a><a href="/pianpan">PianPan</a><a href="/about">About</a>
+  <button type="button" id="privacy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</button></div></footer>
+  <dialog aria-labelledby="lf-privacy"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
+  <h2 id="lf-privacy">Your files stay on your device</h2>
+  <p>The tools process text and files in your browser. They do not send your inputs to a conversion service. Saved tools and your theme preference use local storage. Clear site data to remove them.</p>
+  <p>The site receives ordinary page requests. The home page and blog may use advertising and analytics cookies. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a> or manage <a href="https://myadcenter.google.com/">your ad preferences</a>.</p></dialog>
+  <div role="status" id="toast" hidden></div>
+</body></html>
