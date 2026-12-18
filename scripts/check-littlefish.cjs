@@ -2,11 +2,13 @@
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),vm=require('node:vm'),zlib=require('node:zlib')
 const root=process.argv[2]||'public/tools',prod=root.endsWith('/tools'),site=prod?path.dirname(root):root
 const pages=fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.html'))
-assert.equal(pages.length,14)
+assert.equal(pages.length,23)
+const blogRoutes = new Set(['/', '/blog', '/archive', '/pianpan', '/about'])
 for(const page of pages){
  const html=fs.readFileSync(path.join(root,page),'utf8')
  assert.equal((html.match(/<h1>/g)||[]).length,1)
  for(const [,loc] of html.matchAll(/(?:href|src)="(\/[^#"]*)/g)){
+  if(blogRoutes.has(loc))continue
   const file=path.join(site,loc)+(loc.endsWith('/')?'index.html':'')
   assert(fs.existsSync(file),file)
  }
@@ -48,7 +50,7 @@ async function read(blob,out){
   const sheet=parts['xl/worksheets/sheet1.xml']
   assert(sheet.includes('001')&&sheet.includes('=1+1')&&!sheet.includes('<f>')&&parts['xl/worksheets/sheet2.xml'])
  }
- console.log('14 pages and their local resources, 3 Word styles, math, TSV, multi-sheet XLSX and safe strings passed.')
+ console.log('23 pages and their local resources, 3 Word styles, math, TSV, multi-sheet XLSX and safe strings passed.')
 })().catch(e=>{console.error(e);process.exitCode=1})
 
 // Check the theme's raw paths, including both Notion slug styles.
@@ -77,3 +79,38 @@ for (const { loc } of fields) {
   assert(fs.existsSync(path.join(site, new URL(loc).pathname)))
 }
 console.log('Theme menu, article links and sitemap entries passed.')
+
+const { legacyBlogRedirects } = require('../lib/blog-redirects.cjs')
+const redirects = legacyBlogRedirects(['zh-CN'])
+assert.equal(redirects.filter(r => r.source.startsWith('/en/')).length, 9)
+assert.equal(redirects.find(r => r.source === '/zh').destination, '/blog')
+assert.equal(legacyBlogRedirects(['en','zh']).length, 1)
+for (const redirect of redirects) {
+  assert(redirect.permanent)
+  assert(!redirect.source.startsWith('/article/'))
+  assert(!redirect.source.startsWith('/tools/'))
+  assert(!redirect.destination.startsWith('//'))
+}
+const catalog = require('../lib/fish-catalog.cjs')
+const home = catalog.renderDirectory(true)
+assert.equal(catalog.tools.length, 12)
+assert.equal(catalog.guides.length, 3)
+assert.equal((home.match(/<h1>/g) || []).length, 1)
+for (const route of [...catalog.tools, ...catalog.guides]) {
+  assert(home.includes('href="' + route.href + '"'),route.href)
+  const html = fs.readFileSync(path.join(site, route.href), 'utf8')
+  assert(html.includes('<html lang="en">'))
+  assert(html.includes('name="description"'))
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+  assert.equal(schema.url,origin+route.href)
+  if(route.id && route.group)assert(html.includes('data-tool="'+ route.id +'"'))
+}
+for (const slug of ['index','chatgpt-to-word','chatgpt-to-image','markdown-to-excel','jsonl-viewer','llm-vram-calculator','llm-api-cost-calculator']) {
+  for (const lang of ['', 'zh/']) {
+    const html = fs.readFileSync(path.join(root,lang,slug+'.html'),'utf8')
+    for (const other of ['', 'zh/']) {
+      assert(html.includes('rel="alternate" hreflang="'+(other?'zh-CN':'en')+'" href="'+origin+'/tools/'+other+slug+'.html"'))
+    }
+  }
+}
+console.log('Blog redirects, home links, metadata, structured data and reciprocal language links passed.')

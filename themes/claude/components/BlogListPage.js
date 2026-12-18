@@ -33,6 +33,7 @@ export default function BlogListPage(props) {
     .replace(/\/page\/[1-9]\d*/, '')
     .replace(/\/$/, '')
     .replace('.html', '')
+    .replace(/^\/blog$/, '')
 
   return (
     <div className='w-full md:pr-8 mb-12 px-5'>
@@ -53,7 +54,7 @@ export default function BlogListPage(props) {
           href={{
             pathname:
               currentPage - 1 === 1
-                ? `${pagePrefix}/`
+                ? (pagePrefix || router.locale !== router.defaultLocale ? `${pagePrefix}/` : '/blog')
                 : `${pagePrefix}/page/${currentPage - 1}`,
             query: router.query.s ? { s: router.query.s } : {}
           }}

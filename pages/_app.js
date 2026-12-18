@@ -76,6 +76,7 @@ const MyApp = ({ Component, pageProps }) => {
   // 整体布局
   const GLayout = useCallback(
     props => {
+      if (props.toolsHome) return props.children
       const Layout = getBaseLayoutByTheme(theme)
       return <Layout {...props} />
     },

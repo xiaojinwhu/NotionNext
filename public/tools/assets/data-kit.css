@@ -1,0 +1,16 @@
+#work textarea#result {
+  border: 0;
+  resize: none;
+  font: 15px/1.7 "SFMono-Regular", Consolas, monospace;
+  outline-offset: -3px;
+}
+#work .under { min-height: 43px; height: auto; padding-block: 9px; overflow-wrap: anywhere }
+#work .data-options { justify-content: flex-start; gap: 14px 24px }
+#work .data-options label { flex-wrap: wrap; gap: 8px }
+#work .data-options .primary { margin-left: auto }
+#work .data-note { margin-top: 15px; font-size: .9rem }
+@media (max-width: 600px) {
+  #work textarea#result { height: 210px; padding: 16px 20px; font-size: 16px }
+  #work .data-options .check input { flex: none }
+  #work .data-options select { flex: 1 }
+}

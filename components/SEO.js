@@ -13,7 +13,10 @@ import { useEffect } from 'react'
  * @returns
  */
 const SEO = props => {
-  const { children, siteInfo, post, NOTION_CONFIG } = props
+  const { children, post, NOTION_CONFIG, toolsHome } = props
+  const siteInfo = toolsHome
+    ? { ...props.siteInfo, title: 'LittleFish', description: toolsHome.description, icon: '/tools/assets/fish.svg' }
+    : props.siteInfo
   const PATH = siteConfig('PATH')
   const LINK = normalizeSiteUrl(
     siteConfig('LINK', siteInfo?.link, NOTION_CONFIG)
@@ -24,7 +27,7 @@ const SEO = props => {
   const router = useRouter()
   const meta = getSEOMeta(props, router, useGlobal()?.locale)
   const webFontUrl = siteConfig('FONT_URL')
-  const hasWebFontUrl = Array.isArray(webFontUrl)
+  const hasWebFontUrl = toolsHome ? false : Array.isArray(webFontUrl)
     ? webFontUrl.filter(Boolean).length > 0
     : Boolean(webFontUrl)
 
@@ -68,12 +71,12 @@ const SEO = props => {
   const description = meta?.description || `${siteInfo?.description}`
   const type = meta?.type === 'Post' ? 'article' : meta?.type || 'website'
   const language =
-    router?.locale || siteConfig('LANG', 'zh-CN', NOTION_CONFIG)
+    toolsHome ? 'en' : router?.locale || siteConfig('LANG', 'zh-CN', NOTION_CONFIG)
   const lang = String(language).replace('-', '_') // Facebook OpenGraph 要 zh_CN 這樣的格式才抓得到語言
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
-  const favicon = siteConfig('BLOG_FAVICON')
+  const favicon = toolsHome ? '/tools/assets/fish.svg' : siteConfig('BLOG_FAVICON')
   const BACKGROUND_DARK = siteConfig('BACKGROUND_DARK', '', NOTION_CONFIG)
 
   const SEO_BAIDU_SITE_VERIFICATION = siteConfig(
@@ -88,7 +91,7 @@ const SEO = props => {
     NOTION_CONFIG
   )
 
-  const BLOG_FAVICON = siteConfig('BLOG_FAVICON', null, NOTION_CONFIG)
+  const BLOG_FAVICON = toolsHome ? favicon : siteConfig('BLOG_FAVICON', null, NOTION_CONFIG)
   const pwaEnabled = siteConfig('PWA_ENABLE', false, NOTION_CONFIG)
   const pwaConfig = pwaEnabled
     ? getPwaConfig({ siteInfo, notionConfig: NOTION_CONFIG })
@@ -164,25 +167,25 @@ const SEO = props => {
 
       {/* 基础SEO元数据 */}
       <link rel='canonical' href={url} />
-      <meta name='keywords' content={keywords} />
+      {!toolsHome && <meta name='keywords' content={keywords} />}
       <meta name='description' content={description} />
       <meta name='author' content={AUTHOR} />
       <meta name='generator' content='NotionNext' />
 
       {/* 语言和地区 */}
       <meta httpEquiv='content-language' content={language} />
-      <meta name='geo.region' content={siteConfig('GEO_REGION', 'CN')} />
-      <meta name='geo.country' content={siteConfig('GEO_COUNTRY', 'CN')} />
+      {!toolsHome && <meta name='geo.region' content={siteConfig('GEO_REGION', 'CN')} />}
+      {!toolsHome && <meta name='geo.country' content={siteConfig('GEO_COUNTRY', 'CN')} />}
       {/* Open Graph 元数据 */}
       <meta property='og:locale' content={lang} />
       <meta property='og:title' content={title} />
       <meta property='og:description' content={description} />
       <meta property='og:url' content={url} />
       <meta property='og:image' content={image} />
-      <meta property='og:image:width' content='1200' />
-      <meta property='og:image:height' content='630' />
+      <meta property='og:image:width' content={toolsHome ? '2003' : '1200'} />
+      <meta property='og:image:height' content={toolsHome ? '785' : '630'} />
       <meta property='og:image:alt' content={title} />
-      <meta property='og:site_name' content={siteConfig('TITLE')} />
+      <meta property='og:site_name' content={toolsHome ? 'LittleFish' : siteConfig('TITLE')} />
       <meta property='og:type' content={type} />
 
       {/* Twitter Card 元数据 */}
@@ -368,7 +371,16 @@ const getSEOMeta = (props, router, locale) => {
   const keyword = router?.query?.s
 
   const TITLE = siteConfig('TITLE')
+  if (props.toolsHome) return { ...props.toolsHome, slug: '', type: 'website' }
   switch (router.route) {
+    case '/blog':
+      return {
+        title: `Blog | ${siteInfo?.title}`,
+        description: siteInfo?.description,
+        image: siteInfo?.pageCover,
+        slug: 'blog',
+        type: 'website'
+      }
     case '/':
       return {
         title: `${siteInfo?.title} | ${siteInfo?.description}`,

@@ -44,8 +44,9 @@ class MyDocument extends Document {
   }
 
   render() {
+    const toolsHome = this.props.__NEXT_DATA__?.props?.pageProps?.toolsHome
     return (
-      <Html lang={BLOG.LANG}>
+      <Html lang={toolsHome ? 'en' : BLOG.LANG}>
         <Head>
           <link rel='preconnect' href='https://images.unsplash.com' />
           <link rel='dns-prefetch' href='//images.unsplash.com' />
