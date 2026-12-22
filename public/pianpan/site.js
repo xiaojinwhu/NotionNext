@@ -103,22 +103,4 @@
         dialog.close()
     })
   })
-
-  // Use a country-neutral link only after Apple lists this exact app.
-  fetch('/api/pianpan', { credentials: 'omit', referrerPolicy: 'no-referrer' })
-    .then(response => (response.ok ? response.json() : null))
-    .then(data => {
-      if (data?.available !== true) return
-      const link = $('#primary')
-      link.href = 'https://apps.apple.com/app/id6848228675'
-      link.firstChild.textContent = zh
-        ? '在 App Store 查看'
-        : 'View on App Store'
-      link.querySelector('use').setAttribute('href', '/pianpan/icons.svg#out')
-      $('#status').textContent = zh
-        ? '已登陆 App Store'
-        : 'Available on the App Store'
-      $('#status').classList.add('live')
-    })
-    .catch(() => {}) // The demo and gallery remain usable offline.
 })()

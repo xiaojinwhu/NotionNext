@@ -21,12 +21,17 @@ describe('PianPan landing pages', () => {
     expect(doc.querySelectorAll('[rel=alternate]')).toHaveLength(3)
     expect(doc.querySelectorAll('h1')).toHaveLength(1)
     expect(doc.querySelectorAll('.card .body')).toHaveLength(4)
-    expect(doc.querySelector('#primary').getAttribute('href')).toBe('#tour')
-    expect(
-      JSON.parse(
-        doc.querySelector('script[type="application/ld+json"]').textContent
-      ).url
-    ).toBe(canonical)
+    const downloadUrl = `https://apps.apple.com/app/id${app.trackId}`
+    const primary = doc.querySelector('#primary')
+    expect(primary.href).toBe(downloadUrl)
+    expect(primary.getAttribute('referrerpolicy')).toBe('no-referrer')
+    expect(doc.querySelector('#status.live').textContent).toContain(
+      lang === 'zh' ? '上架' : 'Available on the App Store'
+    )
+    const metadata = JSON.parse(
+      doc.querySelector('script[type="application/ld+json"]').textContent
+    )
+    expect(metadata).toMatchObject({ url: canonical, downloadUrl })
     for (const link of doc.querySelectorAll('a[href^="#"]')) {
       expect(doc.querySelector(link.hash)).toBeTruthy()
     }
