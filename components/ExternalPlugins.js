@@ -44,7 +44,8 @@ const ExternalPlugin = props => {
     null,
     NOTION_CONFIG
   )
-  const ADSENSE_GOOGLE_ID = siteConfig('ADSENSE_GOOGLE_ID', null, NOTION_CONFIG)
+  const managedHome = ['manual', 'off'].includes(props.toolsHome?.mode)
+  const ADSENSE_GOOGLE_ID = !managedHome && siteConfig('ADSENSE_GOOGLE_ID', null, NOTION_CONFIG)
   const FACEBOOK_APP_ID = siteConfig('FACEBOOK_APP_ID', null, NOTION_CONFIG)
   const FACEBOOK_PAGE_ID = siteConfig('FACEBOOK_PAGE_ID', null, NOTION_CONFIG)
   const FIREWORKS = siteConfig('FIREWORKS', null, NOTION_CONFIG)
@@ -97,7 +98,7 @@ const ExternalPlugin = props => {
     NOTION_CONFIG
   )
   const ANALYTICS_CNZZ_ID = siteConfig('ANALYTICS_CNZZ_ID', null, NOTION_CONFIG)
-  const ANALYTICS_GOOGLE_ID = siteConfig(
+  const ANALYTICS_GOOGLE_ID = !managedHome && siteConfig(
     'ANALYTICS_GOOGLE_ID',
     null,
     NOTION_CONFIG
@@ -200,13 +201,16 @@ const ExternalPlugin = props => {
 
   const router = useRouter()
   useEffect(() => {
-    // 异步渲染谷歌广告
-    if (ADSENSE_GOOGLE_ID) {
-      setTimeout(() => {
+    if (!ADSENSE_GOOGLE_ID) return
+    const timer = setTimeout(() => {
+      if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
         initGoogleAdsense(ADSENSE_GOOGLE_ID)
-      }, 3000)
-    }
+      }
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [ADSENSE_GOOGLE_ID])
 
+  useEffect(() => {
     setTimeout(() => {
       // 映射url
       convertInnerUrl({
@@ -217,7 +221,6 @@ const ExternalPlugin = props => {
     }, 500)
   }, [
     router,
-    ADSENSE_GOOGLE_ID,
     INNER_PAGE_URL_PARENT_PATH,
     innerLinkPages,
     lang

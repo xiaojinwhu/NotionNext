@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-PGWaMQViB5GJWT9EEQjjee2wVyHfrKiwB7lQjRSVGgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'">
 <title>How to calculate KV cache memory for LLM inference | LittleFish</title>
 <meta name="description" content="Work out the memory per token, compare 8K and 32K contexts and see why four concurrent requests can exceed a 12 GiB GPU budget.">
 <link rel="canonical" href="https://www.xiaoiluo.com/tools/kv-cache-memory.html">
@@ -60,6 +62,6 @@
   <dialog aria-labelledby="lf-privacy"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
   <h2 id="lf-privacy">Your files stay on your device</h2>
   <p>The tools process text and files in your browser. They do not send your inputs to a conversion service. Saved tools and your theme preference use local storage. Clear site data to remove them.</p>
-  <p>The site receives ordinary page requests. The home page and blog may use advertising and analytics cookies. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a> or manage <a href="https://myadcenter.google.com/">your ad preferences</a>.</p></dialog>
+  <p>The site and its hosting providers receive page requests, including your IP address and the requested URL. Cloudflare may collect page performance data. Keep private data out of URLs. The home page and blog may use advertising and analytics cookies. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a> or manage <a href="https://myadcenter.google.com/">your ad preferences</a>.</p></dialog>
   <div role="status" id="toast" hidden></div>
 </body></html>
