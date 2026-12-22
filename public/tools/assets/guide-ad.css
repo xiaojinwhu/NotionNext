@@ -1,0 +1,27 @@
+/* After the editorial content. Reserve geometry before the asynchronous CMP returns. */
+.lf-promotion {
+  margin: 64px auto 0;
+  text-align: center;
+  min-height: 280px;
+}
+.lf-home-unit { margin-bottom: 64px }
+.lf-promotion small {
+  display: block;
+  font: 12px/20px Arial, sans-serif;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.lf-promotion .lf-guide-unit {
+  display: inline-block;
+  vertical-align: top;
+  width: 300px;
+  height: 250px;
+}
+@media (min-width: 850px) {
+  .lf-promotion { min-height: 120px }
+  .lf-promotion .lf-guide-unit { width: 728px; height: 90px }
+}
+@media (max-width: 349px) {
+  .lf-promotion { display: none }
+}
+.lf-foot .lf-width { flex-wrap: wrap }

@@ -6,6 +6,7 @@ const {
   icons, tools, guides, assets, directory, renderDirectory, header, footer, bookmark,
   homeTitle, homeDescription
 } = require('../lib/fish-catalog.js')
+const { guideConfig, guideMarkup, policy, homeConfig } = require('./littlefish-privacy.cjs')
 const copy = require('./littlefish-copy.cjs')
 const articles = require('./littlefish-guides.cjs')
 const host = 'https://www.xiaoiluo.com'
@@ -42,9 +43,18 @@ function page ({ href, name, title, description, content, id, schema, preview = 
   const js = workflows[id] || []
   const kit = js.find(file => file.endsWith('-kit'))
   const metadata = { '@context': 'https://schema.org', name, url, description, inLanguage: 'en', ...schema }
+  const ad = guideConfig(id, href)
+  const inline = listing
+    ? `import {mountDirectory} from '${assets}directory.js';mountDirectory(document.querySelector('.lf-site'))`
+    : "try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}"
+  const protection = preview || ad ? '' : policy(id, inline)
+  const body = ad ? content.replace('</article>', guideMarkup(ad) + '</article>') : content
+  if (ad && (body === content || /<(?:input|textarea|iframe)\b|contenteditable/i.test(body))) throw Error('Expected a read-only guide')
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="${width}">
+<meta name="referrer" content="no-referrer">
+${protection}
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${url}">
@@ -58,16 +68,19 @@ ${bilingual ? `<link rel="alternate" hreflang="en" href="${url}">
 <link rel="icon" type="image/svg+xml" href="${assets}fish.svg">
 ${listing ? '<style>body{margin:0}</style>' : css('site')}${css('directory')}${listing ? '' : css('reading')}${kit ? css(kit) : ''}
 <script type="application/ld+json">${JSON.stringify(metadata).replaceAll('<', '\\u003c')}</script>
-${listing ? `<script type="module">import {mountDirectory} from '${assets}directory.js';mountDirectory(document.querySelector('.lf-site'))</script>${script('portal')}` : `<script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
+${listing ? `<script type="module">${inline}</script>` : `<script>${inline}</script>
 ${script('common')}${js.map(script).join('')}`}
-</head><body data-tool="${id}">
-${listing ? `<div class="lf-site">${content}</div>` : header(id, bilingual ? zh : undefined) + content + footer()}
+${ad ? css('guide-ad') + script('guide-ad') + '\n' : ''}</head><body data-tool="${id}">
+${listing ? `<div class="lf-site">${content}</div>` : header(id, bilingual ? zh : undefined) + body + footer(Boolean(ad))}
 </body></html>\n`
   if (preview) return html
   fs.writeFileSync(path.join('public', href), html.replace(/[ \t]+$/gm, ''))
 }
 
 function build () {
+  // Validate before the first write so bad settings leave all checked-in pages intact.
+  homeConfig()
+  for (const item of guides) guideConfig('guide', item.href)
   page({
     href: directory, id: 'home', name: 'LittleFish Tools',
     title: 'All Free Browser Tools – Converters & Calculators | LittleFish',

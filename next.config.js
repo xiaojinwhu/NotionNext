@@ -1,4 +1,5 @@
 const fs = require('node:fs')
+const { toolHeaders } = require('./scripts/littlefish-privacy.cjs')
 const { legacyBlogRedirects } = require('./lib/blog-redirects.js')
 const path = require('node:path')
 const BLOG = require('./blog.config')
@@ -304,6 +305,7 @@ const nextConfig = {
 
       return [
         ...langsRewrites,
+        { source: '/tools', destination: '/tools/index.html' },
         { source: '/pianpan', destination: '/pianpan/en.html' },
         { source: '/pianpan/zh', destination: '/pianpan/zh.html' },
         // RSS fallback: when static file doesn't exist, route to API
@@ -330,6 +332,7 @@ const nextConfig = {
     ? undefined
     : () => {
       return [
+        ...toolHeaders(),
         {
           source: '/vendor/fontawesome/:path*',
           headers: [
