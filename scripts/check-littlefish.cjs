@@ -57,7 +57,32 @@ async function read(blob,out){
   assert(fit.blob.size<limit && fit.w<=1600 && fit.h<=900)
   assert(Math.abs(fit.w*9/16-fit.h)<1)
  }
- await assert.rejects(fitImage(1600,900,100000,false,encode),/Cannot fit/)
+ const lowestFits=async(w,h,q)=>({size:Math.round(w*h*(0.06+q/200))})
+ // A lower quality can fit at original dimensions even when 42 cannot.
+ for (const allowResize of [false,true]) {
+  const fit=await fitImage(1000,1000,100000,allowResize,lowestFits)
+  assert.equal(fit.w,1000)
+  assert.equal(fit.h,1000)
+  assert.equal(fit.quality,7)
+  assert.equal(fit.blob.size,95000)
+ }
+ // A strict cap still rejects when no quality fits, and resizing remains available.
+ await assert.rejects(fitImage(1000,1000,60000,false,lowestFits),/Cannot fit/)
+ const shrunk=await fitImage(1000,1000,60000,true,lowestFits)
+ assert(shrunk.blob.size<60000 && shrunk.w<1000 && shrunk.h===shrunk.w)
+ const at42=await fitImage(1000,1000,270000,false,lowestFits)
+ assert.equal(at42.quality,41)
+ assert.equal(at42.blob.size,265000)
+ await assert.rejects(fitImage(1,1,1000,true,async()=>({size:1000})),/Cannot fit/)
+ const minOnly=await fitImage(1000,1000,61000,false,lowestFits)
+ assert.equal(minOnly.quality,0)
+ assert.equal(minOnly.blob.size,60000)
+ // Don't add low-quality encoding work when the old search range already fits.
+ const samples=[]
+ const tracked=async(w,h,q)=>{samples.push(q);return encode(w,h,q)}
+ const high=await fitImage(400,250,75000,false,tracked)
+ assert.equal(high.quality,74)
+ assert(samples.every(q=>q>=42))
  await assert.rejects(fitImage(1600,900,0,true,encode),/whole number/)
  const exact=await fitImage(400,250,75000,false,encode)
  assert.equal(exact.quality,74)
