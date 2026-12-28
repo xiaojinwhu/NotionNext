@@ -7,8 +7,17 @@ window.fitImage = async function fitImage(w, h, limit, allowResize, encode) {
   for (;;) {
     const sample = async quality => ({ blob: await encode(w, h, quality), w, h, quality })
     let best = await sample(42)
+    let low = 43, high = 96
+    if (best.blob.size >= limit) {
+      // Preserve pixel dimensions when a lower encoder quality can meet the cap.
+      const lowest = await sample(0)
+      if (lowest.blob.size < limit) {
+        best = lowest
+        low = 1
+        high = 41
+      }
+    }
     if (best.blob.size < limit) {
-      let low = 43, high = 96
       while (low <= high) {
         const mid = Math.floor((low + high) / 2)
         const next = await sample(mid)
