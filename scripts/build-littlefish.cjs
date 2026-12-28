@@ -15,7 +15,8 @@ const workflows = {
   excel: ['marked', 'zip', 'excel', 'convert'],
   image: ['marked', 'share', 'convert'],
   plain: ['marked', 'text-kit'], count: ['text-kit'],
-  compress: ['photo-kit'], resize: ['photo-kit'],
+  slides: ['marked', 'zip', 'slides', 'convert'],
+  target: ['fit-size', 'photo-kit'], compress: ['photo-kit'], resize: ['photo-kit'],
   csv: ['data-kit'], records: ['data-kit'],
   vram: ['dev'], cost: ['dev'], json: ['dev']
 }
@@ -84,7 +85,7 @@ function build () {
   page({
     href: directory, id: 'home', name: 'LittleFish Tools',
     title: 'All Free Browser Tools – Converters & Calculators | LittleFish',
-    description: 'Search 12 tools by file type or task. Convert Markdown to Word, export Excel tables, resize images, check JSONL and estimate LLM costs in your browser.',
+    description: `Search ${tools.length} tools by file type or task. Convert Markdown to Word, export Excel tables, resize images, check JSONL and estimate LLM costs in your browser.`,
     content: renderDirectory(false),
     schema: { '@type': 'CollectionPage', mainEntity: {
       '@type': 'ItemList', itemListElement: tools.map((t, i) => ({

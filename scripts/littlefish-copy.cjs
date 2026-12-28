@@ -3,31 +3,45 @@
 module.exports = {
   word: [
     'ChatGPT to Word Converter – Export Markdown to DOCX',
-    'Copy the reply from your chat app and paste it into Input, or open a Markdown file. Choose Modern, Classic or Compact. Check the preview, name the document and download the DOCX.',
+    'Copy a Markdown reply or a single formatted table from your chat app and paste it into Input, or open a Markdown file. Choose Modern, Classic or Compact. Check the preview, name the document and download the DOCX.',
     'A heading such as “## Decisions” becomes a section heading in Word. A Markdown table becomes an editable table, so you can adjust a column or add a row after export.',
     'Simple equations are supported. Complex expressions may remain as text and images become their alt text. The final layout depends on the fonts in Word.',
-    ['excel', 'plain', 'image'], 'chatgpt-to-word-formatting'
+    ['slides', 'excel', 'plain', 'image'], 'chatgpt-to-word-formatting'
   ],
   excel: [
-    'Markdown Table to Excel Converter – Download XLSX',
-    'Paste a table with a header row and a row of dashes under it. Tab-separated rows with a header also work. Check the preview, choose how to format values and download the workbook.',
+    'ChatGPT and Markdown Table to Excel Converter – Download XLSX',
+    'Copy a single formatted table from a chat or paste a Markdown table with a header row and a row of dashes under it. Tab-separated rows with a header also work. Check the preview, choose how to format values and download the workbook.',
     'Put two tables in the same Markdown document, separated by a blank line. The workbook will contain two sheets. Use Text only for a column of account identifiers such as 000719.',
     'The preview shows up to 10 sheets, 30 data rows and 15 columns per sheet. The export supports up to 100 tables. Formula strings stay as text.',
-    ['csv', 'records', 'word'], 'markdown-table-to-excel'
+    ['slides', 'csv', 'records', 'word'], 'markdown-table-to-excel'
+  ],
+  target: [
+    'Compress Image to 100 KB, 200 KB or a Custom Size',
+    'Choose a JPG, PNG or WebP photo and set the upload limit in KB. The tool tries different quality levels at the original size. If needed, it reduces the dimensions proportionally. Turn off resizing to keep the original pixel dimensions.',
+    'For a form that rejects files of 100 KB or more, select 100 KB and JPEG. Check that the exported file is below 100,000 bytes. Compare Original and Output to make sure small print is readable.',
+    'One KB equals 1,000 bytes here. JPEG fills transparent areas with white. Choose WebP to keep transparency if the form accepts it. Only one frame is saved. Check any minimum pixel size required by the form.',
+    ['compress', 'resize', 'image']
+  ],
+  slides: [
+    'ChatGPT to PowerPoint Converter – Markdown to Editable PPTX',
+    'Paste an outline from ChatGPT, Claude or Gemini, or open a Markdown file. Start each slide with a # or ## heading and put a dash before each bullet. Choose a theme, review the slide breaks and download the PowerPoint file.',
+    'Try a # Project update title followed by ## What shipped and ## Next steps. Add two or three bullets under each section. You get a title slide and two content slides with editable text boxes.',
+    'The converter uses your outline as written. Long sections continue on new slides. Links become labels, images become alt text and tables become lines of text. For an editable table, use Markdown to Excel. Check line breaks in PowerPoint before presenting.',
+    ['word', 'excel', 'image'], 'chatgpt-to-word-formatting'
   ],
   compress: [
     'Image Compressor – Reduce JPG, PNG and WebP File Size',
     'Choose a photo or drag it onto the page. Select an output format and compare the original and output sizes before downloading. For photos, try WebP or JPEG at 80% quality first.',
     'For a photo that needs to fit under an upload limit, move the quality slider down a few points at a time. If fine details blur before you reach the target size, reduce the pixel dimensions instead.',
     'PNG preserves transparency without a quality slider. JPEG uses a white background for transparent areas. WebP output depends on browser support. Only a single frame is exported and a new file can be larger than the original.',
-    ['resize', 'image']
+    ['target', 'resize', 'image']
   ],
   resize: [
     'Image Resizer – Resize JPG, PNG and WebP in Pixels',
     'Choose a file and enter a target width or height in pixels. Leave Keep aspect ratio checked to preserve the original proportions, or use a percentage preset. Preview the new size and download the file.',
     'For a 2400 × 1600 photo, setting the width to 1200 with the ratio locked gives a 1200 × 800 image. Both dimensions are halved, leaving a quarter of the original pixel count.',
     'Resizing changes the entire frame. Unlocking the aspect ratio can stretch the image. Images are limited to 20 MB, 16 million pixels and 8192 pixels per side. Save as PNG or supported WebP to keep transparency.',
-    ['compress', 'image']
+    ['target', 'compress', 'image']
   ],
   count: [
     'Word Counter – Characters, Sentences and Reading Time',

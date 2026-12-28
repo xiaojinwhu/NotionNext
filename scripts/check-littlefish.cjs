@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),vm=require('node:vm'),zlib=require('node:zlib')
 const root=process.argv[2]||'public/tools',prod=root.endsWith('/tools'),site=prod?path.dirname(root):root
 const pages=fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.html'))
-assert.equal(pages.length,23)
+assert.equal(pages.length,25)
 const blogRoutes = new Set(['/', '/blog', '/archive', '/pianpan', '/about'])
 for(const page of pages){
  const html=fs.readFileSync(path.join(root,page),'utf8')
@@ -16,7 +16,7 @@ for(const page of pages){
  if(prod)assert(html.includes('rel="canonical" href="https://www.xiaoiluo.com/tools/'+page+'"'))
 }
 globalThis.window=globalThis
-for(const lib of ['marked','zip','word','excel'])vm.runInThisContext(fs.readFileSync(path.join(root,'assets',lib+'.js'),'utf8'))
+for(const lib of ['marked','zip','word','excel','slides','fit-size'])vm.runInThisContext(fs.readFileSync(path.join(root,'assets',lib+'.js'),'utf8'))
 function unzip(b){
  let p=0,parts={}
  while(b.readUInt32LE(p)===0x04034b50){
@@ -37,6 +37,31 @@ async function read(blob,out){
  return unzip(bytes)
 }
 ;(async()=>{
+ const deck=makeSlides('# 产品计划 & Launch\n\n## Update\n\n- **First** point\n- [link](https://invalid.example/)\n- ![alt](https://invalid.example/img)\n\n## Next steps\n\n- Ready')
+ assert.equal(deck.length,3)
+ assert.deepEqual(deck[1].rows,['• First point','• link','• alt'])
+ const long=makeSlides('# Report\n'+Array.from({length:15},(_,i)=>'- Item '+i).join('\n'))
+ assert.equal(long.length,3)
+ assert.equal(long[2].rows[0],'• Item 14')
+ assert.throws(()=>makeSlides('# Page\n'.repeat(61)),/60 slides/)
+ for(const theme of ['ocean','pine','midnight']){
+  const ppt=await read(await exportPptx(deck,theme),theme+'.pptx')
+  assert(ppt['ppt/slides/slide1.xml'].includes('产品计划 &amp; Launch'))
+  assert(ppt['ppt/slides/slide2.xml'].includes('<a:t>• First point</a:t>'))
+  assert(ppt['ppt/slides/_rels/slide3.xml.rels'].includes('slideLayout1.xml'))
+  assert(!Object.values(ppt).join('').includes('invalid.example'))
+ }
+ const encode=async(w,h,q)=>({size:Math.round(w*h*q/100)})
+ for(const limit of [50000,73000,100000,200000,500000]){
+  const fit=await fitImage(1600,900,limit,true,encode)
+  assert(fit.blob.size<limit && fit.w<=1600 && fit.h<=900)
+  assert(Math.abs(fit.w*9/16-fit.h)<1)
+ }
+ await assert.rejects(fitImage(1600,900,100000,false,encode),/Cannot fit/)
+ await assert.rejects(fitImage(1600,900,0,true,encode),/whole number/)
+ const exact=await fitImage(400,250,75000,false,encode)
+ assert.equal(exact.quality,74)
+ console.log('PPTX outline, continuation, safe text, three themes and strict photo size limits passed.')
  const md='# 测试报告\n\n**Test** $x^2$ & <b>\n\n- first\n- second\n\n|编号|Rate|\n|---|---|\n|001|20%|\n|=1+1|3|\n\n|A|B|\n|-|-|\n|1|2|'
  const tables=extractTables(md)
  assert.equal(tables.length,2)
@@ -50,7 +75,7 @@ async function read(blob,out){
   const sheet=parts['xl/worksheets/sheet1.xml']
   assert(sheet.includes('001')&&sheet.includes('=1+1')&&!sheet.includes('<f>')&&parts['xl/worksheets/sheet2.xml'])
  }
- console.log('23 pages and their local resources, 3 Word styles, math, TSV, multi-sheet XLSX and safe strings passed.')
+ console.log('25 pages and their local resources, 3 Word styles, math, TSV, multi-sheet XLSX and safe strings passed.')
 })().catch(e=>{console.error(e);process.exitCode=1})
 
 // Check the theme's raw paths, including both Notion slug styles.
@@ -94,7 +119,7 @@ for (const redirect of redirects) {
 }
 const catalog = require('../lib/fish-catalog.js')
 const home = catalog.renderDirectory(true)
-assert.equal(catalog.tools.length, 12)
+assert.equal(catalog.tools.length, 14)
 assert.equal(catalog.guides.length, 3)
 assert.equal((home.match(/<h1>/g) || []).length, 1)
 for (const route of [...catalog.tools, ...catalog.guides]) {

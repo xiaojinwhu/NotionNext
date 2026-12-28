@@ -83,3 +83,4 @@
   #work .pk-stats span { font-size: .8rem }
   #work .pk-settings { padding: 16px }
 }
+#work .pk-presets button[aria-pressed=true] { color: var(--blue); border-color: currentColor; background: var(--active) }

@@ -1,8 +1,9 @@
-/* global download, eventSignal */
+/* global download, eventSignal, fitImage */
 ;(() => {
   'use strict'
   const work = document.getElementById('work')
-  const compress = document.body.dataset.tool === 'compress'
+  const target = document.body.dataset.tool === 'target'
+  const compress = target || document.body.dataset.tool === 'compress'
   const get = id => work.querySelector('#' + id)
   const maxSide = 8192, maxPixels = 16000000
   const formats = {
@@ -12,6 +13,13 @@
     formats.webp = 'WebP'
   }
 
+  if (target) delete formats.png
+  const limits = `
+    <label>File size limit (KB)<input id="pk-kb" type="number" min="1" max="20000" required inputmode="numeric" value="100"></label>
+    <div class="pk-presets" aria-label="File size limit" role="group">
+      ${[50, 100, 200, 500].map(n => `<button type="button" data-kb="${n}">${n} KB</button>`).join('')}
+    </div>
+    <label class="check"><input type="checkbox" id="pk-auto" checked> Allow resizing if needed</label>`
   const sizing = `
     <div class="pk-dimensions">
       <label>Width (px)<input id="pk-width" type="number" min="1" max="${maxSide}" required inputmode="numeric"></label>
@@ -56,7 +64,7 @@
         </div>
       </section>
       <section class="panel pk-settings" aria-label="Export settings">
-        ${compress ? encoding + sizing : sizing + encoding}
+        ${target ? limits + encoding + '<div hidden>' + sizing + '</div>' : compress ? encoding + sizing : sizing + encoding}
         <p role="status" id="pk-info"></p>
         <button type="button" class="primary" id="pk-save" disabled>Download</button>
       </section>
@@ -171,7 +179,7 @@
       width.value = w
       height.value = h
       lock.checked = true
-      format.value = compress && formats.webp ? 'webp' : formats[type] ? type : 'png'
+      format.value = target ? 'jpeg' : compress && formats.webp ? 'webp' : formats[type] ? type : 'png'
       quality.value = compress ? 80 : 92
       get('pk-name').textContent = blob.name
       before.querySelector('span').textContent = `${w} × ${h} · ${size(blob.size)}`
@@ -194,7 +202,7 @@
     const w = width.valueAsNumber, h = height.valueAsNumber
     const q = quality.valueAsNumber
     showOriginal(true)
-    get('pk-slider').hidden = type === 'png'
+    get('pk-slider').hidden = target || type === 'png'
     get('pk-percent').value = q + '%'
     get('pk-note').textContent = type === 'png' ? 'Lossless PNG keeps transparency.'
       : type === 'jpeg' ? 'JPEG fills transparent areas with white.'
@@ -205,36 +213,49 @@
       return
     }
     info.textContent = 'Updating preview…'
-    timer = setTimeout(() => {
+    timer = setTimeout(async () => {
       const canvas = document.createElement('canvas')
-      const failed = () => {
-        info.textContent = ''
-        alert.textContent = 'Could not export this size or format. Try a smaller image or another format.'
+      canvas.width = 0
+      const encode = async (cw, ch, quality) => {
+        if (id !== sequence) throw Error()
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw
+          canvas.height = ch
+          const ctx = canvas.getContext('2d')
+          if (type === 'jpeg') {
+            ctx.fillStyle = '#fff'
+            ctx.fillRect(0, 0, cw, ch)
+          }
+          ctx.imageSmoothingQuality = 'high'
+          ctx.drawImage(source.bitmap, 0, 0, cw, ch)
+        }
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/' + type, quality / 100))
+        if (!blob || !blob.size || blob.type !== 'image/' + type) throw Error('Could not export this size or format.')
+        return blob
       }
       try {
-        canvas.width = w
-        canvas.height = h
-        const ctx = canvas.getContext('2d')
-        if (type === 'jpeg') {
-          ctx.fillStyle = '#fff'
-          ctx.fillRect(0, 0, w, h)
-        }
-        ctx.imageSmoothingQuality = 'high'
-        ctx.drawImage(source.bitmap, 0, 0, w, h)
-        canvas.toBlob(blob => {
-          canvas.width = 0
-          if (id !== sequence) return
-          if (!blob || blob.type !== 'image/' + type) { failed(); return }
-          output = { blob, url: URL.createObjectURL(blob) }
-          after.querySelector('span').textContent = `${w} × ${h} · ${size(blob.size)}`
-          const diff = (source.bytes - blob.size) / source.bytes
-          info.textContent = Math.abs(diff) < 0.001 ? 'About the same file size.'
+        const kb = target && get('pk-kb').valueAsNumber
+        if (target && !get('pk-kb').validity.valid) throw Error('Enter a whole number from 1 to 20,000 KB.')
+        const result = target
+          ? await fitImage(w, h, kb * 1000, get('pk-auto').checked, encode)
+          : { blob: await encode(w, h, q), w, h }
+        if (id !== sequence) return
+        const { blob } = result
+        output = { blob, url: URL.createObjectURL(blob) }
+        const bytes = target ? blob.size.toLocaleString('en-US') + ' bytes' : size(blob.size)
+        after.querySelector('span').textContent = `${result.w} × ${result.h} · ${bytes}`
+        const diff = (source.bytes - blob.size) / source.bytes
+        info.textContent = target ? `Under ${kb} KB · ${result.quality}% quality`
+          : Math.abs(diff) < 0.001 ? 'About the same file size.'
             : (100 * Math.abs(diff)).toFixed(1) + (diff > 0 ? '% smaller' : '% larger than the original')
-          if (diff > 0.001) info.className = 'good'
-          save.disabled = after.disabled = false
-          showOriginal(false)
-        }, 'image/' + type, q / 100)
-      } catch { failed() }
+        if (target || diff > 0.001) info.className = 'good'
+        save.disabled = after.disabled = false
+        showOriginal(false)
+      } catch (error) {
+        if (id !== sequence) return
+        info.textContent = ''
+        alert.textContent = error.message || 'Try a smaller image or another format.'
+      } finally { canvas.width = 0 }
     }, 180)
   }
 
@@ -249,6 +270,17 @@
     update()
   }
 
+  if (target) {
+    const field = get('pk-kb')
+    const presets = work.querySelectorAll('[data-kb]')
+    field.oninput = () => {
+      for (const b of presets) b.setAttribute('aria-pressed', Number(b.dataset.kb) === field.valueAsNumber)
+      update()
+    }
+    for (const b of presets) b.onclick = () => { field.value = b.dataset.kb; field.oninput() }
+    get('pk-auto').onchange = update
+    field.oninput()
+  }
   width.oninput = () => syncSize(true)
   height.oninput = () => syncSize(false)
   lock.onchange = () => syncSize(true)

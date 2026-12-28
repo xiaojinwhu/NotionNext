@@ -19,7 +19,10 @@ describe('LittleFish indexing', () => {
     }
     expect(buildSitemapLoc({ baseUrl: bare, slug: bare + '.example/post' })).toBeNull()
     const fields = toolSitemapFields(normalizeSiteUrl(bare))
-    expect(new Set(fields.map(row => row.loc)).size).toBe(23)
+    expect(new Set(fields.map(row => row.loc)).size).toBe(25)
+    for (const slug of ['compress-image-to-kb', 'chatgpt-to-powerpoint']) {
+      expect(fields.map(row => row.loc)).toContain(canonical + '/tools/' + slug + '.html')
+    }
     expect(fields.filter(row => row.loc.includes('/tools/zh/'))).toHaveLength(7)
     for (const page of ['index', 'chatgpt-to-word', 'markdown-to-excel', 'chatgpt-to-image', 'llm-vram-calculator', 'llm-api-cost-calculator', 'jsonl-viewer']) {
       for (const lang of ['', 'zh/']) {

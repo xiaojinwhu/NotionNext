@@ -32,6 +32,6 @@ for (const href of protectedPaths) {
   assert.ok(inline, href)
   const hash = createHash('sha256').update(inline[1]).digest('base64')
   assert.ok(csp.includes("script-src 'self' 'sha256-" + hash + "'"), href)
-  assert.ok(csp.includes(/data-tool="(resize|compress)"/.test(html) ? "connect-src 'self'" : "connect-src 'none'"), href)
+  assert.ok(csp.includes(/data-tool="(resize|compress|target)"/.test(html) ? "connect-src 'self'" : "connect-src 'none'"), href)
 }
 console.log('PASS', routes.length, 'static routes including /tools,', protectedPaths.length, 'CSP pages, guide ads', ads ? 'enabled' : 'off')
