@@ -4,18 +4,18 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-PGWaMQViB5GJWT9EEQjjee2wVyHfrKiwB7lQjRSVGgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'">
 <title>ChatGPT to Word Converter – Export Markdown to DOCX | LittleFish</title>
-<meta name="description" content="Turn a chat reply into an editable Word document with tables and headings. Free to use in your browser, with no upload or sign-up.">
+<meta name="description" content="Convert ChatGPT responses to editable Word documents in your browser. Paste a table or Markdown, preview the layout and download a DOCX without signing up.">
 <link rel="canonical" href="https://www.xiaoiluo.com/tools/chatgpt-to-word.html">
 <link rel="alternate" hreflang="en" href="https://www.xiaoiluo.com/tools/chatgpt-to-word.html">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xiaoiluo.com/tools/zh/chatgpt-to-word.html">
 <meta property="og:title" content="ChatGPT to Word Converter – Export Markdown to DOCX | LittleFish">
-<meta property="og:description" content="Turn a chat reply into an editable Word document with tables and headings. Free to use in your browser, with no upload or sign-up.">
+<meta property="og:description" content="Convert ChatGPT responses to editable Word documents in your browser. Paste a table or Markdown, preview the layout and download a DOCX without signing up.">
 <meta property="og:url" content="https://www.xiaoiluo.com/tools/chatgpt-to-word.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
 <link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
 <link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","name":"ChatGPT to Word","url":"https://www.xiaoiluo.com/tools/chatgpt-to-word.html","description":"Turn a chat reply into an editable Word document with tables and headings. Free to use in your browser, with no upload or sign-up.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"ChatGPT to Word","url":"https://www.xiaoiluo.com/tools/chatgpt-to-word.html","description":"Convert ChatGPT responses to editable Word documents in your browser. Paste a table or Markdown, preview the layout and download a DOCX without signing up.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
 <script defer src="/tools/assets/common.js"></script><script defer src="/tools/assets/marked.js"></script><script defer src="/tools/assets/zip.js"></script><script defer src="/tools/assets/word.js"></script><script defer src="/tools/assets/convert.js"></script>
 </head><body data-tool="word">
@@ -32,9 +32,10 @@
         <section class="intro"><img class="appicon" src="/tools/assets/word.svg" width="54" height="54" alt="">
         <div><h1>ChatGPT to Word</h1><p>Turn a chat reply into an editable Word document with tables and headings.</p></div><button type="button" class="save icon" data-save="word" aria-pressed="false" aria-label="Save ChatGPT to Word"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></button></section>
         <div id="work"><noscript>Enable JavaScript to use this tool. Files are processed locally.</noscript></div>
-        <div class="explain"><section><h2>How to use ChatGPT to Word</h2><p>Copy a Markdown reply or a single formatted table from your chat app and paste it into Input, or open a Markdown file. Choose Modern, Classic or Compact. Check the preview, name the document and download the DOCX.</p>
-        <h2>Worked example</h2><p>A heading such as “## Decisions” becomes a section heading in Word. A Markdown table becomes an editable table, so you can adjust a column or add a row after export.</p>
-        <h2>What to check</h2><p>Simple equations are supported. Complex expressions may remain as text and images become their alt text. The final layout depends on the fonts in Word.</p></section>
+        <div class="explain"><section><h2>How to turn a ChatGPT response into a Word document</h2><p>Copy a Markdown reply or a single formatted table from your chat app and paste it into Input, or open a Markdown file. Choose Modern, Classic or Compact. Check the preview, name the document and download the DOCX.</p>
+        <h2>Which parts stay editable in Word?</h2><p>A heading such as “## Decisions” becomes a section heading in Word. A Markdown table becomes an editable table, so you can adjust a column or add a row after export.</p>
+        <h2>What to check</h2><p>Simple equations are supported. Complex expressions may remain as text and images become their alt text. The final layout depends on the fonts in Word.</p><h2>Why did my table paste as plain text?</h2>
+        <p>Copy only the table, starting with the header. If the preview still shows one long line, try the <a href="/tools/chatgpt-to-word-formatting.html#table">sample table and Markdown fallback</a>. For a spreadsheet with sortable columns, use <a href="/tools/markdown-to-excel.html">Markdown to Excel</a>.</p></section>
         <aside class="suggest"><h2>Related tools</h2>
     <a href="/tools/chatgpt-to-powerpoint.html"><img src="/tools/assets/slides.svg" width="32" height="32" alt="">ChatGPT to PowerPoint</a><a href="/tools/markdown-to-excel.html"><img src="/tools/assets/excel.svg" width="32" height="32" alt="">Markdown to Excel</a><a href="/tools/markdown-to-text.html"><img src="/tools/assets/plain.svg" width="32" height="32" alt="">Markdown to Plain Text</a><a href="/tools/chatgpt-to-image.html"><img src="/tools/assets/image.svg" width="32" height="32" alt="">ChatGPT to Image</a>
     <a href="/tools/chatgpt-to-word-formatting.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>How to keep formatting when copying ChatGPT into Word</a></aside></div></main><footer class="lf-foot"><div class="lf-width">

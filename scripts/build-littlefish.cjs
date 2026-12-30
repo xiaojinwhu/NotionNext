@@ -10,6 +10,7 @@ const {
 const { guideConfig, guideMarkup, policy, homeConfig } = require('./littlefish-privacy.cjs')
 const copy = require('./littlefish-copy.cjs')
 const articles = require('./littlefish-guides.cjs')
+const notes = require('./littlefish-notes.cjs')
 const host = 'https://www.xiaoiluo.com'
 const workflows = {
   word: ['marked', 'zip', 'word', 'convert'],
@@ -28,7 +29,7 @@ const css = name => `<link rel="stylesheet" href="${assets}${name}.css">`
 // Keep cached editors and encoders in sync across deployments.
 const script = name => {
   const src = assets + name + '.js'
-  const version = ['fit-size', 'photo-kit'].includes(name)
+  const version = ['fit-size', 'photo-kit', 'text-kit'].includes(name)
     ? '?v=' + createHash('sha256').update(fs.readFileSync(path.join('public', src))).digest('hex').slice(0, 12)
     : ''
   return `<script defer src="${src}${version}"></script>`
@@ -103,17 +104,18 @@ function build () {
   })
   for (const t of tools) {
     const [title, instructions, example, limits, related, guide] = copy[t.id]
+    const note = notes[t.id]
     page({
-      href: t.href, id: t.id, name: t.name, title: title + ' | LittleFish', description: t.description + ' Free to use in your browser, with no upload or sign-up.',
+      href: t.href, id: t.id, name: t.name, title: title + ' | LittleFish', description: note?.description || t.description + ' Free to use in your browser, with no upload or sign-up.',
       schema: { '@type': 'WebApplication', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
       content: `<main class="wrap"><div class="crumb"><a href="${directory}">All tools</a> / ${t.name}</div>
         <section class="intro"><img class="appicon" src="${t.icon}" width="54" height="54" alt="">
         <div><h1>${t.name}</h1><p>${t.description}</p></div>${bookmark(t)}</section>
         <div id="work"><noscript>Enable JavaScript to use this tool. Files are processed locally.</noscript></div>
-        <div class="explain"><section><h2>How to use ${t.name}</h2><p>${escape(instructions)}</p>
-        <h2>Worked example</h2><p>${escape(example)}</p>
-        <h2>What to check</h2><p>${escape(limits)}</p></section>
+        <div class="explain"><section><h2>${escape(note?.heading || 'How to use ' + t.name)}</h2><p>${escape(instructions)}</p>
+        <h2>${escape(note?.example || 'Worked example')}</h2><p>${escape(example)}</p>
+        <h2>What to check</h2><p>${escape(limits)}</p>${note?.body || ''}</section>
         ${suggestions(related, guide)}</div></main>`
     })
   }

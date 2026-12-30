@@ -3,19 +3,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-PGWaMQViB5GJWT9EEQjjee2wVyHfrKiwB7lQjRSVGgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'">
-<title>ChatGPT to Image – Save a Chat or Markdown as PNG | LittleFish</title>
-<meta name="description" content="Make a shareable PNG from a chat, code snippet or Markdown note. Free to use in your browser, with no upload or sign-up.">
+<title>ChatGPT to PNG – Save Text and Code as an Image | LittleFish</title>
+<meta name="description" content="Turn ChatGPT answers, code blocks and Markdown into a 1200-pixel-wide PNG. Preview line breaks, choose a background and save the image in your browser.">
 <link rel="canonical" href="https://www.xiaoiluo.com/tools/chatgpt-to-image.html">
 <link rel="alternate" hreflang="en" href="https://www.xiaoiluo.com/tools/chatgpt-to-image.html">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xiaoiluo.com/tools/zh/chatgpt-to-image.html">
-<meta property="og:title" content="ChatGPT to Image – Save a Chat or Markdown as PNG | LittleFish">
-<meta property="og:description" content="Make a shareable PNG from a chat, code snippet or Markdown note. Free to use in your browser, with no upload or sign-up.">
+<meta property="og:title" content="ChatGPT to PNG – Save Text and Code as an Image | LittleFish">
+<meta property="og:description" content="Turn ChatGPT answers, code blocks and Markdown into a 1200-pixel-wide PNG. Preview line breaks, choose a background and save the image in your browser.">
 <meta property="og:url" content="https://www.xiaoiluo.com/tools/chatgpt-to-image.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
 <link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
 <link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","name":"ChatGPT to Image","url":"https://www.xiaoiluo.com/tools/chatgpt-to-image.html","description":"Make a shareable PNG from a chat, code snippet or Markdown note. Free to use in your browser, with no upload or sign-up.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"ChatGPT to Image","url":"https://www.xiaoiluo.com/tools/chatgpt-to-image.html","description":"Turn ChatGPT answers, code blocks and Markdown into a 1200-pixel-wide PNG. Preview line breaks, choose a background and save the image in your browser.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
 <script defer src="/tools/assets/common.js"></script><script defer src="/tools/assets/marked.js"></script><script defer src="/tools/assets/share.js"></script><script defer src="/tools/assets/convert.js"></script>
 </head><body data-tool="image">
@@ -32,9 +32,11 @@
         <section class="intro"><img class="appicon" src="/tools/assets/image.svg" width="54" height="54" alt="">
         <div><h1>ChatGPT to Image</h1><p>Make a shareable PNG from a chat, code snippet or Markdown note.</p></div><button type="button" class="save icon" data-save="image" aria-pressed="false" aria-label="Save ChatGPT to Image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></button></section>
         <div id="work"><noscript>Enable JavaScript to use this tool. Files are processed locally.</noscript></div>
-        <div class="explain"><section><h2>How to use ChatGPT to Image</h2><p>Paste a chat excerpt or a Markdown note. Pick a Sky, Peach or Night background. Use the preview to check line breaks and the optional LittleFish label before downloading the PNG.</p>
-        <h2>Worked example</h2><p>To share a short answer, put a single # before a title, leave a blank line, then use a dash for each main point. The export has a fixed width of 1200 pixels and grows vertically with your text.</p>
-        <h2>What to check</h2><p>This tool typesets existing text. It does not generate artwork or fetch remote images. Split long chats into several cards if the result would exceed 12,000 pixels in height.</p></section>
+        <div class="explain"><section><h2>How to save a ChatGPT answer as a PNG</h2><p>Paste a chat excerpt or a Markdown note. Pick a Sky, Peach or Night background. Use the preview to check line breaks and the optional LittleFish label before downloading the PNG.</p>
+        <h2>Format a title and bullet points</h2><p>To share a short answer, put a single # before a title, leave a blank line, then use a dash for each main point. The export has a fixed width of 1200 pixels and grows vertically with your text.</p>
+        <h2>What to check</h2><p>This tool typesets existing text. It does not generate artwork or fetch remote images. Split long chats into several cards if the result would exceed 12,000 pixels in height.</p><h2>How to turn a code snippet into an image</h2>
+        <p>Put three backticks on a line above the code and three more on a line below it. Keep the indentation. The preview should show a separate code block with a fixed-width font. Check the longest line, then choose <strong>Download PNG</strong>.</p>
+        <p>For a 600-pixel-wide version, open the PNG in the <a href="/tools/image-resizer.html">image resizer</a> and keep the aspect ratio. Check that small characters such as commas and periods are still legible.</p></section>
         <aside class="suggest"><h2>Related tools</h2>
     <a href="/tools/image-resizer.html"><img src="/tools/assets/resize.svg" width="32" height="32" alt="">Image Resizer</a><a href="/tools/image-compressor.html"><img src="/tools/assets/compress.svg" width="32" height="32" alt="">Image Compressor</a><a href="/tools/chatgpt-to-word.html"><img src="/tools/assets/word.svg" width="32" height="32" alt="">ChatGPT to Word</a>
     </aside></div></main><footer class="lf-foot"><div class="lf-width">

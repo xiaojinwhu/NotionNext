@@ -3,19 +3,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-PGWaMQViB5GJWT9EEQjjee2wVyHfrKiwB7lQjRSVGgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'">
-<title>LLM VRAM Calculator – GPU Memory for Weights and KV Cache | LittleFish</title>
-<meta name="description" content="Estimate GPU memory for model weights, KV cache and longer contexts. Free to use in your browser, with no upload or sign-up.">
+<title>LLM VRAM Calculator – Model Weights and KV Cache | LittleFish</title>
+<meta name="description" content="Estimate LLM inference VRAM from model size, quantization, context length and concurrent requests. Compare weights, KV cache and overhead against GPU capacity.">
 <link rel="canonical" href="https://www.xiaoiluo.com/tools/llm-vram-calculator.html">
 <link rel="alternate" hreflang="en" href="https://www.xiaoiluo.com/tools/llm-vram-calculator.html">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xiaoiluo.com/tools/zh/llm-vram-calculator.html">
-<meta property="og:title" content="LLM VRAM Calculator – GPU Memory for Weights and KV Cache | LittleFish">
-<meta property="og:description" content="Estimate GPU memory for model weights, KV cache and longer contexts. Free to use in your browser, with no upload or sign-up.">
+<meta property="og:title" content="LLM VRAM Calculator – Model Weights and KV Cache | LittleFish">
+<meta property="og:description" content="Estimate LLM inference VRAM from model size, quantization, context length and concurrent requests. Compare weights, KV cache and overhead against GPU capacity.">
 <meta property="og:url" content="https://www.xiaoiluo.com/tools/llm-vram-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
 <link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
 <link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","name":"LLM VRAM Calculator","url":"https://www.xiaoiluo.com/tools/llm-vram-calculator.html","description":"Estimate GPU memory for model weights, KV cache and longer contexts. Free to use in your browser, with no upload or sign-up.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"LLM VRAM Calculator","url":"https://www.xiaoiluo.com/tools/llm-vram-calculator.html","description":"Estimate LLM inference VRAM from model size, quantization, context length and concurrent requests. Compare weights, KV cache and overhead against GPU capacity.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
 <script defer src="/tools/assets/common.js"></script><script defer src="/tools/assets/dev.js"></script>
 </head><body data-tool="vram">
@@ -32,9 +32,11 @@
         <section class="intro"><img class="appicon" src="/tools/assets/vram.svg" width="54" height="54" alt="">
         <div><h1>LLM VRAM Calculator</h1><p>Estimate GPU memory for model weights, KV cache and longer contexts.</p></div><button type="button" class="save icon" data-save="vram" aria-pressed="false" aria-label="Save LLM VRAM Calculator"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></button></section>
         <div id="work"><noscript>Enable JavaScript to use this tool. Files are processed locally.</noscript></div>
-        <div class="explain"><section><h2>How to use LLM VRAM Calculator</h2><p>Enter your model size, weight precision and attention dimensions. Set the maximum tokens per sequence and the number of concurrent sequences. Compare weights, KV cache and reserved overhead with your GPU capacity.</p>
-        <h2>Worked example</h2><p>For 8 billion parameters at 4 bits, raw weights occupy about 3.73 GiB. The example 8192-token sequence needs 1 GiB of KV cache. With 2 GiB overhead, the total comes to about 6.73 GiB.</p>
-        <h2>What to check</h2><p>The estimate assumes a full cache on one GPU with two tensors per layer. It excludes training state and does not model offloading, shared prefixes or sharding. Allow extra room for runtime buffers and quantization metadata.</p></section>
+        <div class="explain"><section><h2>How to estimate GPU memory for LLM inference</h2><p>Enter your model size, weight precision and attention dimensions. Set the maximum tokens per sequence and the number of concurrent sequences. Compare weights, KV cache and reserved overhead with your GPU capacity.</p>
+        <h2>Will an 8B model fit on an 8 GiB GPU?</h2><p>For 8 billion parameters at 4 bits, raw weights occupy about 3.73 GiB. The example 8192-token sequence needs 1 GiB of KV cache. With 2 GiB overhead, the total comes to about 6.73 GiB.</p>
+        <h2>What to check</h2><p>The estimate assumes a full cache on one GPU with two tensors per layer. It excludes training state and does not model offloading, shared prefixes or sharding. Allow extra room for runtime buffers and quantization metadata.</p><h2>How much VRAM does a longer context need?</h2>
+        <p>Select <strong>Reset</strong>, set GPU capacity to 8 GiB and change Tokens per sequence from 8,192 to 32,768. The KV cache grows from 1 to 4 GiB. The total estimate rises from 6.73 to 9.73 GiB, exceeding the budget even though the weights stay the same.</p>
+        <p>Use the <a href="/tools/kv-cache-memory.html">KV cache formula and worked examples</a> to check the number of KV heads and bytes per value for your model.</p></section>
         <aside class="suggest"><h2>Related tools</h2>
     <a href="/tools/llm-api-cost-calculator.html"><img src="/tools/assets/cost.svg" width="32" height="32" alt="">LLM API Cost Calculator</a><a href="/tools/jsonl-viewer.html"><img src="/tools/assets/json.svg" width="32" height="32" alt="">JSONL Viewer</a>
     <a href="/tools/kv-cache-memory.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>How much GPU memory does the KV cache use?</a></aside></div></main><footer class="lf-foot"><div class="lf-width">

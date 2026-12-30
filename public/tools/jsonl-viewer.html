@@ -3,19 +3,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-PGWaMQViB5GJWT9EEQjjee2wVyHfrKiwB7lQjRSVGgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'">
-<title>JSONL Viewer and Validator – Inspect NDJSON Line by Line | LittleFish</title>
-<meta name="description" content="Find broken lines in a JSONL file and export the valid records. Free to use in your browser, with no upload or sign-up.">
+<title>JSONL Viewer – Open and Validate JSONL or NDJSON | LittleFish</title>
+<meta name="description" content="Open a JSONL or NDJSON file online without uploading it. Inspect formatted records, locate invalid lines, search values and export matching valid rows.">
 <link rel="canonical" href="https://www.xiaoiluo.com/tools/jsonl-viewer.html">
 <link rel="alternate" hreflang="en" href="https://www.xiaoiluo.com/tools/jsonl-viewer.html">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xiaoiluo.com/tools/zh/jsonl-viewer.html">
-<meta property="og:title" content="JSONL Viewer and Validator – Inspect NDJSON Line by Line | LittleFish">
-<meta property="og:description" content="Find broken lines in a JSONL file and export the valid records. Free to use in your browser, with no upload or sign-up.">
+<meta property="og:title" content="JSONL Viewer – Open and Validate JSONL or NDJSON | LittleFish">
+<meta property="og:description" content="Open a JSONL or NDJSON file online without uploading it. Inspect formatted records, locate invalid lines, search values and export matching valid rows.">
 <meta property="og:url" content="https://www.xiaoiluo.com/tools/jsonl-viewer.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
 <link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
 <link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","name":"JSONL Viewer","url":"https://www.xiaoiluo.com/tools/jsonl-viewer.html","description":"Find broken lines in a JSONL file and export the valid records. Free to use in your browser, with no upload or sign-up.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"JSONL Viewer","url":"https://www.xiaoiluo.com/tools/jsonl-viewer.html","description":"Open a JSONL or NDJSON file online without uploading it. Inspect formatted records, locate invalid lines, search values and export matching valid rows.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
 <script defer src="/tools/assets/common.js"></script><script defer src="/tools/assets/dev.js"></script>
 </head><body data-tool="json">
@@ -32,9 +32,12 @@
         <section class="intro"><img class="appicon" src="/tools/assets/json.svg" width="54" height="54" alt="">
         <div><h1>JSONL Viewer</h1><p>Find broken lines in a JSONL file and export the valid records.</p></div><button type="button" class="save icon" data-save="json" aria-pressed="false" aria-label="Save JSONL Viewer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></button></section>
         <div id="work"><noscript>Enable JavaScript to use this tool. Files are processed locally.</noscript></div>
-        <div class="explain"><section><h2>How to use JSONL Viewer</h2><p>Open a JSONL file or paste one complete JSON value per line. Search for a value, switch on Errors only to inspect broken lines and expand any row to review it. Export valid rows when ready.</p>
-        <h2>Worked example</h2><p>Try the sample. Two records have numeric scores. The last one is missing a value after “score”. Add a number to that line and the error count drops to zero.</p>
-        <h2>What to check</h2><p>The viewer skips blank lines and accepts up to 5 MB or 50,000 lines. A pretty-printed object spanning several lines is not a single JSONL record. Keep each record on one line.</p></section>
+        <div class="explain"><section><h2>How to open a JSONL file in your browser</h2><p>Choose Open file and select a .jsonl or .ndjson file, or paste one complete JSON value per line. Expand a row to read the formatted record. Select Errors only to find broken lines and their line numbers.</p>
+        <h2>Fix an invalid JSON line</h2><p>Select Try example. The last record is missing its score. Type 0 after the final colon and before the closing brace. If Errors only is checked, the corrected row disappears from the filtered list. Clear that filter to see it again.</p>
+        <h2>What to check</h2><p>The viewer skips blank lines and accepts up to 5 MB or 50,000 lines. A pretty-printed object spanning several lines is not a single JSONL record. Keep each record on one line.</p><h2>Why does my JSONL file show only one record?</h2>
+        <p>A JSON array such as <code>[{"id":1},{"id":2}]</code> on one line counts as one value. To get two records, put <code>{"id":1}</code> on the first line and <code>{"id":2}</code> on the next. Leave out the outer brackets and the comma between records.</p>
+        <h2>How to export all valid rows</h2>
+        <p>Clear the search box and turn off <strong>Errors only</strong> before choosing <strong>Export valid rows</strong>. An active search limits the download to matching records. Keep the original file if you need to repair skipped rows later.</p></section>
         <aside class="suggest"><h2>Related tools</h2>
     <a href="/tools/json-to-csv.html"><img src="/tools/assets/csv.svg" width="32" height="32" alt="">JSON to CSV</a><a href="/tools/csv-to-json.html"><img src="/tools/assets/records.svg" width="32" height="32" alt="">CSV to JSON</a><a href="/tools/llm-api-cost-calculator.html"><img src="/tools/assets/cost.svg" width="32" height="32" alt="">LLM API Cost Calculator</a>
     </aside></div></main><footer class="lf-foot"><div class="lf-width">
