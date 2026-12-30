@@ -4,10 +4,15 @@ global.marked = require('../public/tools/assets/marked.js')
 const { measure, duration, plainText } = require('../public/tools/assets/text-kit.js')
 
 assert.deepEqual(measure('Hello, world!\n\nA second.'), {
-  Words: 4, Characters: 24, 'Characters without spaces': 20, Sentences: 2, Paragraphs: 2
+  Words: 4, Characters: 24, 'Characters without spaces': 20, Sentences: 2, Paragraphs: 2,
+  'Words per paragraph': 2
 })
 assert.equal(measure('  \n\n ').Paragraphs, 0)
 assert.equal(measure('a\nb\n \nc').Paragraphs, 2)
+assert.equal(measure('  ')['Words per paragraph'], '—')
+assert.equal(measure('one\ntwo\n\nthree')['Words per paragraph'], 1.5)
+const essay = [100, 150, 150, 150, 150, 100].map(n => 'word '.repeat(n)).join('\n\n')
+assert.equal(measure(essay)['Words per paragraph'], 133.3)
 assert.equal(measure('👩🏽‍💻 e\u0301').Characters, 3)
 assert.equal(measure("Don't stop.").Words, 2)
 assert.equal(duration(24, 200), '8 sec')

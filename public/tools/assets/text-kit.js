@@ -27,12 +27,14 @@
     const sentenceCount = sentences
       ? count(sentences.segment(text), part => /[\p{L}\p{N}]/u.test(part.segment))
       : text.split(/[.!?。！？\n]+/).filter(s => /[\p{L}\p{N}]/u.test(s)).length
+    const paragraphs = text.trim() ? text.trim().split(/\n[\t ]*\n(?:[\t ]*\n)*/).length : 0
     return {
       Words: wordCount,
       Characters: total,
       'Characters without spaces': compact,
       Sentences: sentenceCount,
-      Paragraphs: text.trim() ? text.trim().split(/\n[\t ]*\n(?:[\t ]*\n)*/).length : 0
+      Paragraphs: paragraphs,
+      'Words per paragraph': paragraphs ? Math.round(10 * wordCount / paragraphs) / 10 : '—'
     }
   }
 

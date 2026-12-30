@@ -44,7 +44,7 @@ module.exports = {
     ['target', 'compress', 'image']
   ],
   count: [
-    'Word Counter – Characters, Sentences and Reading Time',
+    'Word and Paragraph Counter – Reading Time',
     'Paste your draft or open a text file. Check words, characters with and without spaces, sentences and paragraphs. Set a reading speed to estimate how long the piece will take to read.',
     'An 800-word article takes about four minutes at 200 words per minute. Try a slower speed when timing a presentation with pauses or technical terms.',
     'Blank lines separate paragraphs. The browser detects word and sentence boundaries, so counts for hyphens, emojis and abbreviations may vary from those in your editor. Markdown punctuation counts toward the character total.',
@@ -72,21 +72,21 @@ module.exports = {
     ['csv', 'json', 'excel']
   ],
   image: [
-    'ChatGPT to Image – Save a Chat or Markdown as PNG',
+    'ChatGPT to PNG – Save Text and Code as an Image',
     'Paste a chat excerpt or a Markdown note. Pick a Sky, Peach or Night background. Use the preview to check line breaks and the optional LittleFish label before downloading the PNG.',
     'To share a short answer, put a single # before a title, leave a blank line, then use a dash for each main point. The export has a fixed width of 1200 pixels and grows vertically with your text.',
     'This tool typesets existing text. It does not generate artwork or fetch remote images. Split long chats into several cards if the result would exceed 12,000 pixels in height.',
     ['resize', 'compress', 'word']
   ],
   json: [
-    'JSONL Viewer and Validator – Inspect NDJSON Line by Line',
-    'Open a JSONL file or paste one complete JSON value per line. Search for a value, switch on Errors only to inspect broken lines and expand any row to review it. Export valid rows when ready.',
-    'Try the sample. Two records have numeric scores. The last one is missing a value after “score”. Add a number to that line and the error count drops to zero.',
+    'JSONL Viewer – Open and Validate JSONL or NDJSON',
+    'Choose Open file and select a .jsonl or .ndjson file, or paste one complete JSON value per line. Expand a row to read the formatted record. Select Errors only to find broken lines and their line numbers.',
+    'Select Try example. The last record is missing its score. Type 0 after the final colon and before the closing brace. If Errors only is checked, the corrected row disappears from the filtered list. Clear that filter to see it again.',
     'The viewer skips blank lines and accepts up to 5 MB or 50,000 lines. A pretty-printed object spanning several lines is not a single JSONL record. Keep each record on one line.',
     ['csv', 'records', 'cost']
   ],
   vram: [
-    'LLM VRAM Calculator – GPU Memory for Weights and KV Cache',
+    'LLM VRAM Calculator – Model Weights and KV Cache',
     'Enter your model size, weight precision and attention dimensions. Set the maximum tokens per sequence and the number of concurrent sequences. Compare weights, KV cache and reserved overhead with your GPU capacity.',
     'For 8 billion parameters at 4 bits, raw weights occupy about 3.73 GiB. The example 8192-token sequence needs 1 GiB of KV cache. With 2 GiB overhead, the total comes to about 6.73 GiB.',
     'The estimate assumes a full cache on one GPU with two tensors per layer. It excludes training state and does not model offloading, shared prefixes or sharding. Allow extra room for runtime buffers and quantization metadata.',

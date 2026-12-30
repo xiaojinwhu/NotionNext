@@ -2,11 +2,23 @@
 module.exports = [
   {
     slug: 'chatgpt-to-word-formatting',
-    title: 'How to copy ChatGPT into Word and keep the formatting',
-    summary: 'Turn a reply into an editable DOCX. Try a short project brief, then check its headings, table and numbered steps in Word.',
+    title: 'How to copy ChatGPT to Word without losing formatting',
+    summary: 'Copy a ChatGPT table into Word as editable cells. Try a sample table, fix pasted text that loses columns and export a DOCX with headings and numbered lists.',
     tools: ['word', 'plain', 'excel'],
-    body: `<p>A project brief can look perfect in a chat window and still take ten minutes to clean up in Word. The quickest way to see whether the formatting survived is to try editing the document. Can you add a row to the table? Does a new step get the next number?</p>
-<h2>Start with a small brief</h2>
+    body: `<p>For a single table, select just the cells in ChatGPT, including the header, and paste them into Word. Click inside a cell to check that you can edit it independently. For a reply with headings, tables and lists, use the <a href="#brief">full document example</a> below.</p>
+<h2 id="table">How to copy a table from ChatGPT to Word</h2>
+<p>If the columns collapse into one line, try this sample first. Copy from “Task” through “May 7” and leave the surrounding text out of the selection.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+<tbody><tr><td>Check prices</td><td>Mina</td><td>May 5</td></tr>
+<tr><td>Approve proofs</td><td>Leo</td><td>May 7</td></tr></tbody></table>
+<ol>
+<li>Paste into <a href="/tools/chatgpt-to-word.html">ChatGPT to Word</a>. Check the preview for three columns and two data rows.</li>
+<li>If you see plain text, your clipboard may have lost the table structure. Ask ChatGPT to “Return only the table as Markdown with a header, a separator row and one line per row.” Copy the lines starting with a vertical bar, including the separator.</li>
+<li>Select <strong>Download DOCX</strong>. In Word, change Leo’s deadline and check that Mina’s row stays intact. You can copy this editable table into an existing document.</li>
+</ol>
+<p>The converter accepts a single rectangular table from the clipboard. Split merged cells first. If the selection includes text outside the table, use Markdown for the whole reply to keep the surrounding paragraphs.</p>
+<h2 id="brief">Export a full reply with headings, a table and a list</h2>
 <p>Paste this example into <a href="/tools/chatgpt-to-word.html">ChatGPT to Word</a>. Leave the blank lines in place so the converter can tell where each section starts.</p>
 <pre><code># Spring catalog
 
@@ -68,7 +80,8 @@ module.exports = [
     title: 'How to calculate KV cache memory for LLM inference',
     summary: 'Work out the memory per token, compare 8K and 32K contexts and see why four concurrent requests can exceed a 12 GiB GPU budget.',
     tools: ['vram', 'cost', 'json'],
-    body: `<p>Suppose an 8B model runs comfortably with one long conversation, then runs out of GPU memory when several people use it at once. Start by calculating the extra memory each conversation needs for its keys and values.</p>
+    body: `<p>To calculate KV cache size, multiply the bytes per token by the total number of cached tokens across all active requests. In the example below, each token costs 128 KiB. One 8,192-token conversation needs 1 GiB of cache, and four need 4 GiB.</p>
+<p>Use the <a href="/tools/llm-vram-calculator.html">KV cache and VRAM calculator</a> to try your own model dimensions, or follow the calculation below to check the result by hand.</p>
 <h2>Find the cost of one token</h2>
 <p>For a decoder with full attention and identical layer sizes, each layer saves one key and one value vector for every KV head at each cached position. The <a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers cache implementation</a> shows the two tensors and how they grow during generation.</p>
 <pre><code>Bytes per token =

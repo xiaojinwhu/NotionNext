@@ -3,18 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-PGWaMQViB5GJWT9EEQjjee2wVyHfrKiwB7lQjRSVGgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'">
-<title>How to copy ChatGPT into Word and keep the formatting | LittleFish</title>
-<meta name="description" content="Turn a reply into an editable DOCX. Try a short project brief, then check its headings, table and numbered steps in Word.">
+<title>How to copy ChatGPT to Word without losing formatting | LittleFish</title>
+<meta name="description" content="Copy a ChatGPT table into Word as editable cells. Try a sample table, fix pasted text that loses columns and export a DOCX with headings and numbered lists.">
 <link rel="canonical" href="https://www.xiaoiluo.com/tools/chatgpt-to-word-formatting.html">
 
-<meta property="og:title" content="How to copy ChatGPT into Word and keep the formatting | LittleFish">
-<meta property="og:description" content="Turn a reply into an editable DOCX. Try a short project brief, then check its headings, table and numbered steps in Word.">
+<meta property="og:title" content="How to copy ChatGPT to Word without losing formatting | LittleFish">
+<meta property="og:description" content="Copy a ChatGPT table into Word as editable cells. Try a sample table, fix pasted text that loses columns and export a DOCX with headings and numbered lists.">
 <meta property="og:url" content="https://www.xiaoiluo.com/tools/chatgpt-to-word-formatting.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://www.xiaoiluo.com/tools/assets/fish.webp">
 <link rel="icon" type="image/svg+xml" href="/tools/assets/fish.svg">
 <link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","name":"How to copy ChatGPT into Word and keep the formatting","url":"https://www.xiaoiluo.com/tools/chatgpt-to-word-formatting.html","description":"Turn a reply into an editable DOCX. Try a short project brief, then check its headings, table and numbered steps in Word.","inLanguage":"en","@type":"TechArticle","headline":"How to copy ChatGPT into Word and keep the formatting","image":"https://www.xiaoiluo.com/tools/assets/fish.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"How to copy ChatGPT to Word without losing formatting","url":"https://www.xiaoiluo.com/tools/chatgpt-to-word-formatting.html","description":"Copy a ChatGPT table into Word as editable cells. Try a sample table, fix pasted text that loses columns and export a DOCX with headings and numbered lists.","inLanguage":"en","@type":"TechArticle","headline":"How to copy ChatGPT to Word without losing formatting","image":"https://www.xiaoiluo.com/tools/assets/fish.webp"}</script>
 <script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
 <script defer src="/tools/assets/common.js"></script>
 </head><body data-tool="guide">
@@ -29,8 +29,20 @@
       <button id="mode" type="button" aria-label="Toggle color theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
     </div></div></header><main class="wrap"><article class="reading">
       <div class="crumb"><a href="/tools/index.html#guides">Guides</a> / ChatGPT to Word</div>
-      <h1>How to copy ChatGPT into Word and keep the formatting</h1><p>A project brief can look perfect in a chat window and still take ten minutes to clean up in Word. The quickest way to see whether the formatting survived is to try editing the document. Can you add a row to the table? Does a new step get the next number?</p>
-<h2>Start with a small brief</h2>
+      <h1>How to copy ChatGPT to Word without losing formatting</h1><p>For a single table, select just the cells in ChatGPT, including the header, and paste them into Word. Click inside a cell to check that you can edit it independently. For a reply with headings, tables and lists, use the <a href="#brief">full document example</a> below.</p>
+<h2 id="table">How to copy a table from ChatGPT to Word</h2>
+<p>If the columns collapse into one line, try this sample first. Copy from “Task” through “May 7” and leave the surrounding text out of the selection.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+<tbody><tr><td>Check prices</td><td>Mina</td><td>May 5</td></tr>
+<tr><td>Approve proofs</td><td>Leo</td><td>May 7</td></tr></tbody></table>
+<ol>
+<li>Paste into <a href="/tools/chatgpt-to-word.html">ChatGPT to Word</a>. Check the preview for three columns and two data rows.</li>
+<li>If you see plain text, your clipboard may have lost the table structure. Ask ChatGPT to “Return only the table as Markdown with a header, a separator row and one line per row.” Copy the lines starting with a vertical bar, including the separator.</li>
+<li>Select <strong>Download DOCX</strong>. In Word, change Leo’s deadline and check that Mina’s row stays intact. You can copy this editable table into an existing document.</li>
+</ol>
+<p>The converter accepts a single rectangular table from the clipboard. Split merged cells first. If the selection includes text outside the table, use Markdown for the whole reply to keep the surrounding paragraphs.</p>
+<h2 id="brief">Export a full reply with headings, a table and a list</h2>
 <p>Paste this example into <a href="/tools/chatgpt-to-word.html">ChatGPT to Word</a>. Leave the blank lines in place so the converter can tell where each section starts.</p>
 <pre><code># Spring catalog
 
