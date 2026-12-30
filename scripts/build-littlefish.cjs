@@ -2,6 +2,7 @@
 // shared sitemap are generated here. The original Chinese pages stay intact.
 const fs = require('node:fs')
 const path = require('node:path')
+const { createHash } = require('node:crypto')
 const {
   icons, tools, guides, assets, directory, renderDirectory, header, footer, bookmark,
   homeTitle, homeDescription
@@ -16,7 +17,7 @@ const workflows = {
   image: ['marked', 'share', 'convert'],
   plain: ['marked', 'text-kit'], count: ['text-kit'],
   slides: ['marked', 'zip', 'slides', 'convert'],
-  target: ['fit-size', 'photo-kit'], compress: ['photo-kit'], resize: ['photo-kit'],
+  target: ['fit-size', 'photo-kit'], compress: ['fit-size', 'photo-kit'], resize: ['photo-kit'],
   csv: ['data-kit'], records: ['data-kit'],
   vram: ['dev'], cost: ['dev'], json: ['dev']
 }
@@ -24,7 +25,14 @@ const urls = []
 const escape = str => str.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const width = 'width=device-width,initial-scale=1'
 const css = name => `<link rel="stylesheet" href="${assets}${name}.css">`
-const script = name => `<script defer src="${assets}${name}.js"></script>`
+// Keep cached editors and encoders in sync across deployments.
+const script = name => {
+  const src = assets + name + '.js'
+  const version = ['fit-size', 'photo-kit'].includes(name)
+    ? '?v=' + createHash('sha256').update(fs.readFileSync(path.join('public', src))).digest('hex').slice(0, 12)
+    : ''
+  return `<script defer src="${src}${version}"></script>`
+}
 const tool = id => tools.find(t => t.id === id)
 
 function suggestions (ids, slug) {

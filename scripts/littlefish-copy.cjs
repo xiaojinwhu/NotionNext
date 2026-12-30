@@ -17,7 +17,7 @@ module.exports = {
   ],
   target: [
     'Compress Image to 100 KB, 200 KB or a Custom Size',
-    'Choose a JPG, PNG or WebP photo and set the upload limit in KB. The tool tries different quality levels at the original size. If needed, it reduces the dimensions proportionally. Turn off resizing to keep the original pixel dimensions.',
+    'Choose a JPG, PNG or WebP photo and set the upload limit in KB. By default, the export stays below the KB limit and no larger than the original file. The tool tries lower quality before reducing the dimensions proportionally. Turn off resizing to keep the original pixel dimensions.',
     'For a form that rejects files of 100 KB or more, select 100 KB and JPEG. Check that the exported file is below 100,000 bytes. Compare Original and Output to make sure small print is readable.',
     'One KB equals 1,000 bytes here. JPEG fills transparent areas with white. Choose WebP to keep transparency if the form accepts it. Only one frame is saved. Check any minimum pixel size required by the form.',
     ['compress', 'resize', 'image']
@@ -31,9 +31,9 @@ module.exports = {
   ],
   compress: [
     'Image Compressor – Reduce JPG, PNG and WebP File Size',
-    'Choose a photo or drag it onto the page. Select an output format and compare the original and output sizes before downloading. For photos, try WebP or JPEG at 80% quality first.',
+    'Choose a photo or drag it onto the page. Select an output format and compare the original and output sizes before downloading. By default, JPEG and WebP quality can drop below the slider setting to keep the file from growing.',
     'For a photo that needs to fit under an upload limit, move the quality slider down a few points at a time. If fine details blur before you reach the target size, reduce the pixel dimensions instead.',
-    'PNG preserves transparency without a quality slider. JPEG uses a white background for transparent areas. WebP output depends on browser support. Only a single frame is exported and a new file can be larger than the original.',
+    'PNG preserves transparency without a quality slider. JPEG uses a white background for transparent areas. WebP output depends on browser support. Only a single frame is exported. Turn off the original size limit if you need a larger file.',
     ['target', 'resize', 'image']
   ],
   resize: [

@@ -1,4 +1,4 @@
-/* global download, eventSignal, fitImage */
+/* global download, eventSignal, fitImage, fitQuality */
 ;(() => {
   'use strict'
   const work = document.getElementById('work')
@@ -65,6 +65,7 @@
       </section>
       <section class="panel pk-settings" aria-label="Export settings">
         ${target ? limits + encoding + '<div hidden>' + sizing + '</div>' : compress ? encoding + sizing : sizing + encoding}
+        ${compress ? '<label class="check"><input type="checkbox" id="pk-cap" checked> Limit file size to the original</label>' : ''}
         <p role="status" id="pk-info"></p>
         <button type="button" class="primary" id="pk-save" disabled>Download</button>
       </section>
@@ -76,6 +77,7 @@
   const format = get('pk-format'), quality = get('pk-quality'), save = get('pk-save')
   const before = get('pk-before'), after = get('pk-after'), info = get('pk-info')
   const image = get('pk-image'), alert = get('pk-error')
+  const cap = get('pk-cap')
   const file = get('pk-file'), drop = get('pk-drop'), editor = get('pk-editor')
   let source, output, timer, sequence = 0
 
@@ -179,6 +181,7 @@
       width.value = w
       height.value = h
       lock.checked = true
+      if (cap) cap.checked = true
       format.value = target ? 'jpeg' : compress && formats.webp ? 'webp' : formats[type] ? type : 'png'
       quality.value = compress ? 80 : 92
       get('pk-name').textContent = blob.name
@@ -201,9 +204,10 @@
     const id = sequence, type = format.value
     const w = width.valueAsNumber, h = height.valueAsNumber
     const q = quality.valueAsNumber
+    const maxBytes = cap?.checked ? source.bytes : Infinity
     showOriginal(true)
     get('pk-slider').hidden = target || type === 'png'
-    get('pk-percent').value = q + '%'
+    get('pk-percent').value = (cap?.checked ? 'Up to ' : '') + q + '%'
     get('pk-note').textContent = type === 'png' ? 'Lossless PNG keeps transparency.'
       : type === 'jpeg' ? 'JPEG fills transparent areas with white.'
         : 'WebP keeps transparent areas.'
@@ -236,11 +240,19 @@
       try {
         const kb = target && get('pk-kb').valueAsNumber
         if (target && !get('pk-kb').validity.valid) throw Error('Enter a whole number from 1 to 20,000 KB.')
-        const result = target
-          ? await fitImage(w, h, kb * 1000, get('pk-auto').checked, encode)
-          : { blob: await encode(w, h, q), w, h }
+        let result
+        if (target) {
+          result = await fitImage(w, h, kb * 1000, get('pk-auto').checked, encode, maxBytes)
+        } else if (cap?.checked && type !== 'png') {
+          result = await fitQuality(w, h, q, maxBytes, encode)
+        } else {
+          result = { blob: await encode(w, h, q), w, h }
+        }
         if (id !== sequence) return
         const { blob } = result
+        if (blob.size > maxBytes) {
+          throw Error('This export would be larger than the original. Try another format or turn off the original size limit.')
+        }
         output = { blob, url: URL.createObjectURL(blob) }
         const bytes = target ? blob.size.toLocaleString('en-US') + ' bytes' : size(blob.size)
         after.querySelector('span').textContent = `${result.w} × ${result.h} · ${bytes}`
@@ -248,7 +260,9 @@
         info.textContent = target ? `Under ${kb} KB · ${result.quality}% quality`
           : Math.abs(diff) < 0.001 ? 'About the same file size.'
             : (100 * Math.abs(diff)).toFixed(1) + (diff > 0 ? '% smaller' : '% larger than the original')
-        if (target || diff > 0.001) info.className = 'good'
+        if (!target && result.quality < q) info.textContent += ` · ${result.quality}% quality`
+        if (target && diff < 0) info.textContent += ' · Larger than the original'
+        if (diff >= 0 && (target || diff > 0.001)) info.className = 'good'
         save.disabled = after.disabled = false
         showOriginal(false)
       } catch (error) {
@@ -281,6 +295,7 @@
     get('pk-auto').onchange = update
     field.oninput()
   }
+  if (cap) cap.onchange = update
   width.oninput = () => syncSize(true)
   height.oninput = () => syncSize(false)
   lock.onchange = () => syncSize(true)

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/tools/assets/site.css"><link rel="stylesheet" href="/tools/assets/directory.css"><link rel="stylesheet" href="/tools/assets/reading.css"><link rel="stylesheet" href="/tools/assets/photo-kit.css">
 <script type="application/ld+json">{"@context":"https://schema.org","name":"Image Compressor","url":"https://www.xiaoiluo.com/tools/image-compressor.html","description":"Shrink a photo and compare file sizes before you download. Free to use in your browser, with no upload or sign-up.","inLanguage":"en","@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>try{if(localStorage.getItem('lf-dark')==='1')document.documentElement.classList.add('dark')}catch{}</script>
-<script defer src="/tools/assets/common.js"></script><script defer src="/tools/assets/photo-kit.js"></script>
+<script defer src="/tools/assets/common.js"></script><script defer src="/tools/assets/fit-size.js?v=2649b6da2bc2"></script><script defer src="/tools/assets/photo-kit.js?v=01ebc86e43d4"></script>
 </head><body data-tool="compress">
 <header class="lf-header"><div class="lf-width lf-bar">
     <a class="lf-logo" href="/" aria-label="LittleFish home"><img src="/tools/assets/fish.svg" alt="" width="42" height="36">LittleFish</a>
@@ -31,9 +31,9 @@
         <section class="intro"><img class="appicon" src="/tools/assets/compress.svg" width="54" height="54" alt="">
         <div><h1>Image Compressor</h1><p>Shrink a photo and compare file sizes before you download.</p></div><button type="button" class="save icon" data-save="compress" aria-pressed="false" aria-label="Save Image Compressor"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></button></section>
         <div id="work"><noscript>Enable JavaScript to use this tool. Files are processed locally.</noscript></div>
-        <div class="explain"><section><h2>How to use Image Compressor</h2><p>Choose a photo or drag it onto the page. Select an output format and compare the original and output sizes before downloading. For photos, try WebP or JPEG at 80% quality first.</p>
+        <div class="explain"><section><h2>How to use Image Compressor</h2><p>Choose a photo or drag it onto the page. Select an output format and compare the original and output sizes before downloading. By default, JPEG and WebP quality can drop below the slider setting to keep the file from growing.</p>
         <h2>Worked example</h2><p>For a photo that needs to fit under an upload limit, move the quality slider down a few points at a time. If fine details blur before you reach the target size, reduce the pixel dimensions instead.</p>
-        <h2>What to check</h2><p>PNG preserves transparency without a quality slider. JPEG uses a white background for transparent areas. WebP output depends on browser support. Only a single frame is exported and a new file can be larger than the original.</p></section>
+        <h2>What to check</h2><p>PNG preserves transparency without a quality slider. JPEG uses a white background for transparent areas. WebP output depends on browser support. Only a single frame is exported. Turn off the original size limit if you need a larger file.</p></section>
         <aside class="suggest"><h2>Related tools</h2>
     <a href="/tools/compress-image-to-kb.html"><img src="/tools/assets/target.svg" width="32" height="32" alt="">Compress Image to KB</a><a href="/tools/image-resizer.html"><img src="/tools/assets/resize.svg" width="32" height="32" alt="">Image Resizer</a><a href="/tools/chatgpt-to-image.html"><img src="/tools/assets/image.svg" width="32" height="32" alt="">ChatGPT to Image</a>
     </aside></div></main><footer class="lf-foot"><div class="lf-width">

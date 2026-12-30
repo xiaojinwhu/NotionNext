@@ -9,7 +9,9 @@ for(const page of pages){
  assert.equal((html.match(/<h1>/g)||[]).length,1)
  for(const [,loc] of html.matchAll(/(?:href|src)="(\/[^#"]*)/g)){
   if(blogRoutes.has(loc))continue
-  const file=path.join(site,loc)+(loc.endsWith('/')?'index.html':'')
+  const [pathname,version]=loc.split('?v=')
+  const file=path.join(site,pathname)+(pathname.endsWith('/')?'index.html':'')
+  if(version!==undefined)assert.equal(version,require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,12),loc)
   assert(fs.existsSync(file),file)
  }
  assert.equal(html.includes('name="robots" content="noindex"'),!prod)
@@ -84,6 +86,22 @@ async function read(blob,out){
  assert.equal(high.quality,74)
  assert(samples.every(q=>q>=42))
  await assert.rejects(fitImage(1600,900,0,true,encode),/whole number/)
+ // Original bytes are inclusive. The user-entered KB cap is always strict.
+ for (const auto of [false,true]) {
+  const bounded=await fitImage(400,250,100000,auto,encode,60000)
+  assert.deepEqual([bounded.w,bounded.h,bounded.quality,bounded.blob.size],[400,250,60,60000])
+  assert.equal((await fitImage(400,250,60000,auto,encode,60000)).quality,59)
+  const tiny=await fitImage(10,10,1000,auto,async(w,h,q)=>({size:200+q}),209)
+  assert.equal(tiny.quality,9)
+  await assert.rejects(fitImage(4,4,1000,auto,async()=>({size:201}),200),/larger than the original/)
+ }
+ const calls=[]
+ const cheap=async(w,h,q)=>{calls.push(q);return {size:100+q}}
+ assert.equal((await fitQuality(10,10,37,137,cheap)).quality,37)
+ assert.deepEqual(calls,[37])
+ assert.equal((await fitQuality(10,10,37,115,cheap)).quality,15)
+ assert(calls.every(q=>q<=37))
+ await assert.rejects(fitQuality(10,10,80,50,cheap),/larger than the original/)
  const exact=await fitImage(400,250,75000,false,encode)
  assert.equal(exact.quality,74)
  console.log('PPTX outline, continuation, safe text, three themes and strict photo size limits passed.')

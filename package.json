@@ -19,6 +19,7 @@
   "scripts": {
     "dev": "next dev",
     "tools:build": "node scripts/build-littlefish.cjs",
+    "tools:photo": "node scripts/photo-e2e/run.cjs",
     "tools:check": "node scripts/check-littlefish.cjs && node scripts/check-data-kit.cjs && node scripts/check-text-kit.cjs && node scripts/check-littlefish-privacy.cjs",
     "build": "node scripts/build-littlefish.cjs && cross-env BUILD_MODE=true next build",
     "start": "next start",
